@@ -1,0 +1,145 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #ffcf2d; } a:hover { color: #ff3d8b; }
+
+    @keyframes chalkLoop { 0% { stroke-dashoffset: 800; } 15% { stroke-dashoffset: 0; }
+                           85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 800; } }
+    @keyframes popIn     { 0% { opacity: 0; transform: translateY(24px) scale(0.95) rotate(var(--r, 0deg)); }
+                           62% { opacity: 1; transform: translateY(-4px) scale(1.01) rotate(var(--r, 0deg)); }
+                           100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--r, 0deg)); } }
+    @keyframes dustUp    { 0% { transform: translate(0,0); opacity: 0; } 25% { opacity: 0.8; }
+                           100% { transform: translate(26px,-96px); opacity: 0; } }
+    @keyframes wiggle    { 0%, 100% { transform: rotate(var(--w, -5deg)); }
+                           50% { transform: rotate(calc(var(--w, -5deg) + 6deg)); } }
+    @keyframes twinkle   { 0%, 100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+
+    .chalk { stroke-dasharray: 800; animation: chalkLoop 12s ease-in-out infinite; }
+    .pop   { opacity: 0; animation: popIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .dust  { animation: dustUp 8s linear infinite; }
+    .wig   { animation: wiggle 3.6s ease-in-out infinite; }
+    .twk   { animation: twinkle 2.8s ease-in-out infinite; transform-origin: center; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wobP" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#wobP)">
+      <rect x="44" y="104" width="1192" height="600" fill="#a8763f"/>
+      <rect x="62" y="122" width="1156" height="564" fill="#14563c"/>
+      <rect x="38" y="690" width="1204" height="22" fill="#c8873f"/>
+    </g>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobP)">
+      <circle class="chalk" cx="792" cy="262" r="62" stroke="#ffcf2d" stroke-width="4.5"/>
+      <circle class="chalk" cx="990" cy="262" r="62" stroke="#ff3d8b" stroke-width="4.5" style="animation-delay: -0.6s;"/>
+      <path class="chalk" d="M858 250 L920 250 M904 240 L922 250 L904 260" stroke="#f7f1df" stroke-width="4" style="animation-delay: -1.2s;"/>
+      <path class="chalk" d="M920 274 L862 274 M878 264 L860 274 L878 284" stroke="#f7f1df" stroke-width="4" style="animation-delay: -1.5s;"/>
+      <path class="chalk" d="M792 328 C 792 400, 860 420, 890 432 M990 328 C 990 400, 922 420, 894 432" stroke="#8fc7f0" stroke-width="4" style="animation-delay: -2s;"/>
+      <path class="chalk" d="M778 458 L1012 458 L1012 550 L778 550 Z" stroke="#0aa85f" stroke-width="4.5" style="animation-delay: -2.6s;"/>
+
+      <path class="chalk" d="M1104 384 L1128 336 L1152 384 C 1152 404, 1104 404, 1104 384 Z" stroke="#ff6b2c" stroke-width="4" style="animation-delay: -3.2s;"/>
+      <path class="chalk" d="M1104 384 L1090 410 L1112 400 M1152 384 L1166 410 L1144 400" stroke="#ff6b2c" stroke-width="4" style="animation-delay: -3.5s;"/>
+      <path class="chalk" d="M1116 404 L1122 428 M1140 404 L1134 428 M1128 406 L1128 436" stroke="#ffcf2d" stroke-width="3.5" style="animation-delay: -3.8s;"/>
+
+      <!-- a chalk swoosh used to run through here, straight behind the
+         figures, which made them hard to read -->
+    </g>
+
+    <g stroke="#f7f1df" stroke-width="3" stroke-linecap="round" fill="none">
+      <g class="twk" style="transform-origin: 1150px 214px;"><path d="M1150 200 L1150 228 M1136 214 L1164 214 M1140 204 L1160 224 M1160 204 L1140 224"/></g>
+      <g class="twk" style="transform-origin: 700px 176px; animation-delay: -1s;"><path d="M700 166 L700 186 M690 176 L710 176"/></g>
+      <g class="twk" style="transform-origin: 1058px 456px; animation-delay: -1.8s;"><path d="M1058 446 L1058 466 M1048 456 L1068 456"/></g>
+    </g>
+
+    <g filter="url(#wobP)">
+      <rect x="118" y="694" width="58" height="13" rx="6" fill="#f7f1df"/>
+      <rect x="192" y="694" width="42" height="13" rx="6" fill="#ffcf2d"/>
+      <rect x="248" y="694" width="38" height="13" rx="6" fill="#ff3d8b"/>
+      <rect x="300" y="694" width="46" height="13" rx="6" fill="#8fc7f0"/>
+      <rect x="362" y="686" width="86" height="26" rx="4" fill="#7a5a33"/>
+      <rect x="362" y="686" width="86" height="9" rx="3" fill="#e6dcc2"/>
+    </g>
+
+    <g fill="#e6dcc2">
+      <circle class="dust" cx="150" cy="700" r="2.4" style="animation-delay: 0s;"/>
+      <circle class="dust" cx="230" cy="706" r="1.8" style="animation-delay: -2.6s;"/>
+      <circle class="dust" cx="310" cy="698" r="2.8" style="animation-delay: -5.3s;"/>
+    </g>
+  </svg>
+
+  <div style="position: absolute; left: 120px; top: 172px; width: 592px; display: flex; flex-direction: column; gap: 17px;">
+    <span class="pop" style="font-family: Caprasimo, cursive; font-size: 64px; line-height: 0.92; color: #f7f1df; text-shadow: 4px 4px 0 #ff3d8b; animation-delay: 0.08s;">Quién soy</span>
+
+    <span class="pop" style="font-family: 'Shantell Sans', cursive; font-size: 26px; font-weight: 600; line-height: 1.4; color: #ffcf2d; animation-delay: 0.2s;">Doy clases y escribo código. Las dos cosas son lo mismo: ordenar algo confuso hasta que otro lo entienda.</span>
+
+    <span class="pop" style="font-family: 'Shantell Sans', cursive; font-size: 18px; font-weight: 400; line-height: 1.55; color: #e9f2ec; animation-delay: 0.32s;">Acá van dos o tres frases tuyas <span style="display: inline-block; width: 128px; border-bottom: 3px dashed #ff3d8b; vertical-align: -3px;"></span> escritas como hablás, no como CV.</span>
+
+    <span class="pop" style="font-family: 'Shantell Sans', cursive; font-size: 18px; font-weight: 400; line-height: 1.55; color: #e9f2ec; animation-delay: 0.42s;">Y un párrafo sobre por qué te metiste en sistemas <span style="display: inline-block; width: 120px; border-bottom: 3px dashed #8fc7f0; vertical-align: -3px;"></span></span>
+
+    <div class="pop" style="display: flex; gap: 34px; padding-top: 6px; animation-delay: 0.54s;">
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-family: Caprasimo, cursive; font-size: 42px; line-height: 1; color: #ffcf2d;">00</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 15px; color: #e9f2ec;">años enseñando</span>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-family: Caprasimo, cursive; font-size: 42px; line-height: 1; color: #ff3d8b;">00</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 15px; color: #e9f2ec;">proyectos</span>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-family: Caprasimo, cursive; font-size: 42px; line-height: 1; color: #8fc7f0;">00</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 15px; color: #e9f2ec;">alumnos</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="pop" style="--r: -3deg; position: absolute; left: 790px; top: 470px; width: 200px; height: 68px; transform: rotate(-3deg); display: flex; align-items: center; justify-content: center; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 17px; line-height: 1.4; color: #f7f1df; text-align: center; animation-delay: 0.66s;">lo mismo,<br>distinta aula</span>
+
+  <div style="position: absolute; left: 730px; top: 232px; width: 124px; height: 60px; display: flex; align-items: center; justify-content: center;">
+    <span class="pop" style="--r: 4deg; display: inline-block; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 22px; color: #ffcf2d; animation-delay: 0.72s;">docente</span>
+  </div>
+  <div style="position: absolute; left: 928px; top: 232px; width: 124px; height: 60px; display: flex; align-items: center; justify-content: center;">
+    <span class="pop" style="--r: -4deg; display: inline-block; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 22px; color: #ff3d8b; animation-delay: 0.78s;">ingeniero</span>
+  </div>
+
+  <div class="pop" style="--r: -5deg; position: absolute; left: 62px; top: 62px; transform: rotate(-5deg); animation-delay: 0.9s;">
+    <span data-backchip style="--rot: 0deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px; color: #17130f;">← volver al aula</span>
+  </div>
+
+  <div class="pop" style="--r: 4deg; position: absolute; right: 74px; top: 60px; transform: rotate(4deg); animation-delay: 0.96s;">
+    <span style="display: inline-block; background: #ff6b2c; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px; color: #f7f1df;">clase 01 · el pizarrón</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.05) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.15; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainP"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainP)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

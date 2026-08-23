@@ -1,0 +1,197 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes shelfIn  { 0%   { opacity: 0; transform: translateY(30px); }
+                          100% { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn    { 0%   { opacity: 0; transform: translateY(22px) scale(0.94); }
+                          100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes wiggle   { 0%, 100% { transform: rotate(var(--w, -4deg)); }
+                          50%      { transform: rotate(calc(var(--w, -4deg) + 6deg)); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes nudge    { 0%, 84%, 100% { transform: translateY(0) rotate(var(--t, 0deg)); }
+                          92%           { transform: translateY(-9px) rotate(var(--t, 0deg)); } }
+
+    /* A book is a button whose entrance animation lives on the button and whose
+       hover lift lives on the inner spine. Both on one element would fight:
+       a fill-forwards animation keeps writing `transform`, and an animated
+       value always beats a transition, so the hover would simply never move. */
+    .book  { opacity: 0; appearance: none; background: none; border: 0; padding: 0; display: block;
+             cursor: pointer; width: var(--w); height: var(--h);
+             animation: shelfIn 0.8s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .bk    { display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+             writing-mode: vertical-rl; text-orientation: mixed; padding: 12px 0; overflow: hidden;
+             border: 3px solid #17130f; width: 100%; height: 100%;
+             background: var(--bg); color: var(--fg, #17130f);
+             transform: rotate(var(--t, 0deg));
+             transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease; }
+    .book:hover .bk, .book:focus-visible .bk {
+             transform: translateY(-22px) rotate(calc(var(--t, 0deg) - 4deg));
+             box-shadow: 5px 8px 0 rgba(23,19,15,0.34); }
+    .book:focus-visible { outline: none; }
+    .book:active .bk { transform: translateY(-10px) rotate(var(--t, 0deg)); }
+    /* one book keeps nudging itself out of the row, so the shelf reads as
+       something you take things off rather than a painted backdrop */
+    .book.hint .bk { animation: nudge 5.5s ease-in-out 1.6s infinite; }
+    .book.hint:hover .bk, .book.hint:focus-visible .bk { animation: none; }
+
+    .flat  { opacity: 0; border: 3px solid #17130f; box-sizing: border-box;
+             animation: shelfIn 0.8s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .pop   { opacity: 0; animation: popIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .wig   { animation: wiggle 3.8s ease-in-out infinite; }
+    .globe { animation: spinSlow 30s linear infinite; transform-origin: center; }
+
+    .lvl span { height: 13px; flex-grow: 1; border: 2px solid #17130f; background: #f7f1df; }
+    .lvl span.on { background: var(--acc, #ff3d8b); }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wobS" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="13" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#wobS)">
+      <rect x="52" y="128" width="756" height="600" fill="#c8873f" stroke="#17130f" stroke-width="5"/>
+      <rect x="70" y="146" width="720" height="564" fill="#e8d3a8"/>
+      <rect x="66" y="316" width="728" height="18" fill="#c8873f" stroke="#17130f" stroke-width="4"/>
+      <rect x="66" y="504" width="728" height="18" fill="#c8873f" stroke="#17130f" stroke-width="4"/>
+      <rect x="66" y="692" width="728" height="18" fill="#c8873f" stroke="#17130f" stroke-width="4"/>
+    </g>
+
+    <g filter="url(#wobS)">
+      <g class="wig" style="--w: 0deg; transform-origin: 706px 268px;">
+        <path d="M690 316 L676 254 L740 254 L726 316 Z" fill="#c8873f" stroke="#17130f" stroke-width="3.5"/>
+        <path d="M708 254 C 708 226, 678 218, 672 198 C 700 204, 708 218, 708 232 C 708 214, 724 198, 750 194 C 744 224, 708 228, 708 254 Z" fill="#0aa85f" stroke="#17130f" stroke-width="3.5"/>
+      </g>
+      <g class="globe" style="transform-origin: 700px 452px;">
+        <defs><clipPath id="globeClip"><circle cx="700" cy="452" r="38"/></clipPath></defs>
+        <circle cx="700" cy="452" r="38" fill="#8fc7f0"/>
+        <g clip-path="url(#globeClip)">
+          <path d="M669 426 C 678 419, 690 421, 694 428 C 699 424, 706 426, 707 433
+                   C 708 441, 700 445, 692 443 C 686 448, 676 446, 674 440
+                   C 666 439, 664 430, 669 426 Z" fill="#1d6b57"/>
+          <path d="M700 449 C 707 445, 714 448, 715 454 C 720 452, 726 456, 724 462
+                   C 722 469, 713 470, 708 466 C 703 470, 696 467, 696 461
+                   C 692 456, 695 450, 700 449 Z" fill="#0aa85f"/>
+          <path d="M676 458 C 684 455, 690 460, 689 467 C 688 476, 680 481, 674 477
+                   C 668 480, 663 474, 665 468 C 664 461, 670 457, 676 458 Z" fill="#1d6b57"/>
+          <path d="M718 425 C 726 422, 733 427, 731 434 C 729 440, 721 441, 717 437
+                   C 713 433, 714 427, 718 425 Z" fill="#0aa85f"/>
+          <path d="M727 470 C 733 468, 737 472, 735 477 C 733 481, 727 481, 725 477 Z" fill="#1d6b57"/>
+        </g>
+        <ellipse cx="700" cy="452" rx="38" ry="13" fill="none" stroke="#17130f" stroke-width="1.6" opacity="0.55" transform="rotate(-8 700 452)"/>
+        <path d="M700 414 C 684 428, 684 476, 700 490 C 716 476, 716 428, 700 414 Z" fill="none" stroke="#17130f" stroke-width="1.6" opacity="0.55"/>
+        <circle cx="700" cy="452" r="38" fill="none" stroke="#17130f" stroke-width="3.5"/>
+      </g>
+      <path d="M700 490 L700 500 M682 504 L718 504" stroke="#17130f" stroke-width="4"/>
+
+      <g class="wig" style="--w: -3deg; transform-origin: 700px 660px;">
+        <path d="M666 624 L734 624 L740 692 L660 692 Z" fill="#ff3d8b" stroke="#17130f" stroke-width="3.5"/>
+        <rect x="672" y="580" width="13" height="46" rx="4" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5"/>
+        <rect x="692" y="572" width="13" height="54" rx="4" fill="#1b4fd8" stroke="#17130f" stroke-width="2.5"/>
+        <rect x="712" y="586" width="13" height="40" rx="4" fill="#0aa85f" stroke="#17130f" stroke-width="2.5"/>
+      </g>
+    </g>
+  </svg>
+
+  <div style="position: absolute; left: 92px; top: 176px; width: 560px; height: 134px; display: flex; align-items: flex-end; gap: 7px;">
+    <button class="book hint" data-book="go" style="--t: 0deg; --w: 40px; --h: 124px; animation-delay: 0.12s;"><span class="bk" style="--bg: #0aa85f; --fg: #f7f1df; font-family: Caprasimo, cursive; font-size: 22px;">Go</span></button>
+    <button class="book" data-book="lang2" style="--t: 0deg; --w: 30px; --h: 108px; animation-delay: 0.17s;"><span class="bk" style="--bg: #ffcf2d; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px;">lenguaje</span></button>
+    <button class="book" data-book="lang3" style="--t: 3deg; --w: 46px; --h: 130px; animation-delay: 0.22s;"><span class="bk" style="--bg: #1b4fd8; --fg: #f7f1df; font-family: Caprasimo, cursive; font-size: 19px;">lenguaje</span></button>
+    <button class="book" data-book="lang4" style="--t: 0deg; --w: 26px; --h: 100px; animation-delay: 0.27s;"><span class="bk" style="--bg: #f7f1df; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 13px;">lenguaje</span></button>
+    <button class="book" data-book="lang5" style="--t: -4deg; --w: 34px; --h: 118px; animation-delay: 0.32s;"><span class="bk" style="--bg: #ff6b2c; --fg: #f7f1df; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px;">lenguaje</span></button>
+    <div style="width: 16px;"></div>
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <div class="flat" style="width: 120px; height: 18px; background: #ff3d8b; animation-delay: 0.37s;"></div>
+      <div class="flat" style="width: 132px; height: 16px; background: #8fc7f0; animation-delay: 0.42s;"></div>
+    </div>
+  </div>
+  <span class="pop" style="position: absolute; left: 96px; top: 322px; transform: rotate(-1.5deg); background: #17130f; color: #ffcf2d; padding: 2px 11px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; animation-delay: 0.5s;">lenguajes</span>
+
+  <div style="position: absolute; left: 92px; top: 366px; width: 560px; height: 134px; display: flex; align-items: flex-end; gap: 7px;">
+    <button class="book" data-book="infra1" style="--t: 0deg; --w: 28px; --h: 104px; animation-delay: 0.47s;"><span class="bk" style="--bg: #8fc7f0; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 14px;">infra</span></button>
+    <button class="book hint" data-book="aws" style="--t: 0deg; --w: 52px; --h: 132px; animation-delay: 0.52s;"><span class="bk" style="--bg: #ff3d8b; --fg: #f7f1df; font-family: Caprasimo, cursive; font-size: 24px; animation-delay: 3.4s;">AWS</span></button>
+    <button class="book" data-book="infra3" style="--t: 4deg; --w: 30px; --h: 112px; animation-delay: 0.57s;"><span class="bk" style="--bg: #ffcf2d; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px;">infra</span></button>
+    <button class="book" data-book="infra4" style="--t: 0deg; --w: 40px; --h: 124px; animation-delay: 0.62s;"><span class="bk" style="--bg: #17130f; --fg: #f7f1df; font-family: Caprasimo, cursive; font-size: 18px;">infra</span></button>
+    <button class="book" data-book="infra5" style="--t: 0deg; --w: 26px; --h: 96px; animation-delay: 0.67s;"><span class="bk" style="--bg: #0aa85f; --fg: #f7f1df; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 13px;">infra</span></button>
+  </div>
+  <span class="pop" style="position: absolute; left: 96px; top: 510px; transform: rotate(1.5deg); background: #17130f; color: #ff3d8b; padding: 2px 11px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; animation-delay: 0.6s;">cloud &amp; infra</span>
+
+  <div style="position: absolute; left: 92px; top: 554px; width: 560px; height: 134px; display: flex; align-items: flex-end; gap: 7px;">
+    <button class="book" data-book="data1" style="--t: 0deg; --w: 44px; --h: 128px; animation-delay: 0.72s;"><span class="bk" style="--bg: #ff6b2c; --fg: #f7f1df; font-family: Caprasimo, cursive; font-size: 19px;">datos</span></button>
+    <button class="book" data-book="data2" style="--t: -3deg; --w: 28px; --h: 106px; animation-delay: 0.77s;"><span class="bk" style="--bg: #f7f1df; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 14px;">datos</span></button>
+    <button class="book" data-book="orm" style="--t: 0deg; --w: 34px; --h: 118px; animation-delay: 0.82s;"><span class="bk" style="--bg: #1b4fd8; --fg: #f7f1df; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px;">ORM</span></button>
+    <button class="book" data-book="cache" style="--t: 5deg; --w: 26px; --h: 98px; animation-delay: 0.87s;"><span class="bk" style="--bg: #ffcf2d; font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 13px;">cache</span></button>
+    <div style="width: 14px;"></div>
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+      <div class="flat" style="width: 112px; height: 17px; background: #0aa85f; animation-delay: 0.9s;"></div>
+      <div class="flat" style="width: 124px; height: 15px; background: #8fc7f0; animation-delay: 0.94s;"></div>
+      <div class="flat" style="width: 104px; height: 18px; background: #ff3d8b; animation-delay: 0.98s;"></div>
+    </div>
+  </div>
+  <span class="pop" style="position: absolute; left: 96px; top: 698px; transform: rotate(-1deg); background: #17130f; color: #8fc7f0; padding: 2px 11px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; animation-delay: 0.7s;">datos y herramientas</span>
+
+  <div class="pop" style="position: absolute; right: 62px; top: 150px; width: 358px; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.12s;">
+    <span style="font-family: Caprasimo, cursive; font-size: 54px; line-height: 0.94;">Mi<br>estante</span>
+    <span style="font-family: 'Shantell Sans', cursive; font-size: 19px; font-weight: 500; line-height: 1.45; color: #17130f;">Cada libro es una tecnología. El grosor del lomo son los años. Pasá el mouse para espiarlo, hacé clic para abrirlo.</span>
+  </div>
+
+  <div class="pop" id="book-card" style="position: absolute; right: 62px; top: 396px; width: 358px; transform: rotate(-2deg); background: #f7f1df; border: 3px solid #17130f; box-shadow: 8px 10px 0 var(--acc, #ff3d8b); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; animation-delay: 0.8s;">
+    <span style="position: absolute; left: 50%; top: -14px; margin-left: -34px; width: 68px; height: 24px; background: rgba(255,207,45,0.8); border-left: 2px dashed rgba(23,19,15,0.25); border-right: 2px dashed rgba(23,19,15,0.25); transform: rotate(-4deg);"></span>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;">
+      <span id="bc-name" style="font-family: Caprasimo, cursive; font-size: 46px; line-height: 0.9; color: var(--acc, #ff3d8b);">AWS</span>
+      <span id="bc-years" style="font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 24px; color: #17130f; white-space: nowrap;">0 años</span>
+    </div>
+    <span id="bc-line" style="font-family: 'Shantell Sans', cursive; font-size: 16px; line-height: 1.5; min-height: 48px;">qué servicios usás de verdad y en qué proyecto</span>
+    <div style="display: flex; align-items: center; gap: 9px; padding-top: 2px;">
+      <span style="font-family: 'Shantell Sans', cursive; font-size: 14px; font-weight: 600;">nivel real</span>
+      <span class="lvl" id="bc-lvl" style="display: flex; gap: 4px; flex-grow: 1;">
+        <span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+      </span>
+    </div>
+    <span id="bc-cta" style="font-family: 'Shantell Sans', cursive; font-size: 14px; font-weight: 700; color: #1b4fd8; padding-top: 2px;">clic en el lomo para abrirlo →</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 62px; bottom: 46px; display: flex; align-items: center; gap: 10px; animation-delay: 1.02s;">
+    <svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke="#17130f" stroke-width="3" stroke-linecap="round">
+      <path d="M40 20 C 28 6, 12 4, 2 12"/><path d="M10 6 L2 12 L9 19"/>
+    </svg>
+    <span style="font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 17px;">sacá un libro y te cuenta</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 62px; top: 52px; animation-delay: 1.06s;">
+    <span data-backchip style="--rot: -4deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">← volver al aula</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.055) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.15; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainS"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainS)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

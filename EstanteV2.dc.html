@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Mono:wght@400&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #ff4d1f; } a:hover { color: #ffffff; }
+
+    @keyframes riseIn    { from { opacity: 0; transform: translateY(30px); }
+                           to   { opacity: 1; transform: translateY(0); } }
+    @keyframes spineIn   { from { opacity: 0; transform: translateY(26px) rotate(var(--t, 0deg)); }
+                           to   { opacity: 1; transform: translateY(0)    rotate(var(--t, 0deg)); } }
+    @keyframes pullOut   { 0%, 8%   { transform: translateY(0); }
+                           26%, 74% { transform: translateY(-52px); }
+                           92%, 100%{ transform: translateY(0); } }
+    @keyframes panelIn   { 0%, 12%  { opacity: 0; transform: translateY(18px); }
+                           30%, 72% { opacity: 1; transform: translateY(0); }
+                           88%, 100%{ opacity: 0; transform: translateY(18px); } }
+    @keyframes ruleGrow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .rise   { opacity: 0; animation: riseIn 0.9s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+    .spine  { opacity: 0; animation: spineIn 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+              display: flex; align-items: center; justify-content: center;
+              writing-mode: vertical-rl; text-orientation: mixed; box-sizing: border-box;
+              padding: 12px 0; overflow: hidden; }
+    .pulled { animation: spineIn 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards,
+                         pullOut 9s cubic-bezier(0.19, 1, 0.22, 1) 1.1s infinite; }
+    .panel  { animation: panelIn 9s cubic-bezier(0.19, 1, 0.22, 1) 1.1s infinite; }
+    .rule   { transform-origin: left center; animation: ruleGrow 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #090a0a; color: #f2f0eb; font-family: Newsreader, Georgia, serif;">
+
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 22% 8%, rgba(255,225,190,0.10), transparent 62%);"></div>
+
+  <span class="rise" style="position: absolute; left: 74px; top: 58px; font-family: 'DM Mono', monospace; font-size: 11px; color: #6f6c66; animation-delay: 0.05s;">03 — estante</span>
+
+  <div style="position: absolute; left: 74px; top: 168px; width: 560px; display: flex; flex-direction: column;">
+
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="rule" style="height: 1px; flex-grow: 1; background: #f2f0eb; opacity: 0.14; animation-delay: 0.1s;"></span>
+      <span style="font-size: 15px; font-style: italic; color: #6f6c66; flex-shrink: 0;">lenguajes</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 6px; height: 152px; padding: 0 4px;">
+      <div class="spine" style="--t: 0deg; width: 30px; height: 128px; background: #16181a; color: #e6e3dc; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; animation-delay: 0.16s;">Go</div>
+      <div class="spine" style="--t: 0deg; width: 22px; height: 112px; background: #2a2724; color: #b9b6ae; font-family: Newsreader, serif; font-style: italic; font-size: 14px; animation-delay: 0.2s;">lenguaje</div>
+      <div class="spine" style="--t: 0deg; width: 38px; height: 138px; background: #e6e3dc; color: #16181a; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; animation-delay: 0.24s;">lenguaje</div>
+      <div class="spine" style="--t: 4deg; width: 20px; height: 104px; background: #1d1f21; color: #8b8880; font-family: 'DM Mono', monospace; font-size: 11px; animation-delay: 0.28s;">lenguaje</div>
+      <div class="spine" style="--t: 0deg; width: 26px; height: 120px; background: #3a3631; color: #e6e3dc; font-family: Newsreader, serif; font-size: 15px; animation-delay: 0.32s;">lenguaje</div>
+      <div style="width: 22px;"></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div class="rise" style="width: 104px; height: 13px; background: #1d1f21; animation-delay: 0.36s;"></div>
+        <div class="rise" style="width: 112px; height: 11px; background: #2a2724; animation-delay: 0.4s;"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="rule" style="height: 1px; flex-grow: 1; background: #f2f0eb; opacity: 0.14; animation-delay: 0.2s;"></span>
+      <span style="font-size: 15px; font-style: italic; color: #6f6c66; flex-shrink: 0;">cloud &amp; infra</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 6px; height: 152px; padding: 0 4px;">
+      <div class="spine" style="--t: 0deg; width: 24px; height: 114px; background: #1d1f21; color: #8b8880; font-family: 'DM Mono', monospace; font-size: 11px; animation-delay: 0.44s;">infra</div>
+      <div class="pulled spine" style="--t: 0deg; width: 42px; height: 142px; background: #ff4d1f; color: #0d0906; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; animation-delay: 0.48s, 1.1s;">AWS</div>
+      <div class="spine" style="--t: -3deg; width: 22px; height: 106px; background: #2a2724; color: #b9b6ae; font-family: Newsreader, serif; font-style: italic; font-size: 14px; animation-delay: 0.52s;">infra</div>
+      <div class="spine" style="--t: 0deg; width: 32px; height: 130px; background: #e6e3dc; color: #16181a; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 17px; animation-delay: 0.56s;">infra</div>
+      <div class="spine" style="--t: 0deg; width: 20px; height: 98px; background: #3a3631; color: #e6e3dc; font-family: 'DM Mono', monospace; font-size: 11px; animation-delay: 0.6s;">infra</div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="rule" style="height: 1px; flex-grow: 1; background: #f2f0eb; opacity: 0.14; animation-delay: 0.3s;"></span>
+      <span style="font-size: 15px; font-style: italic; color: #6f6c66; flex-shrink: 0;">datos</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 6px; height: 152px; padding: 0 4px;">
+      <div class="spine" style="--t: 0deg; width: 34px; height: 134px; background: #16181a; color: #e6e3dc; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 14px; animation-delay: 0.64s;">datos</div>
+      <div class="spine" style="--t: 0deg; width: 22px; height: 108px; background: #e6e3dc; color: #16181a; font-family: Newsreader, serif; font-style: italic; font-size: 12px; animation-delay: 0.68s;">datos</div>
+      <div class="spine" style="--t: 5deg; width: 26px; height: 118px; background: #2a2724; color: #b9b6ae; font-family: 'DM Mono', monospace; font-size: 11px; animation-delay: 0.72s;">ORM</div>
+      <div style="width: 18px;"></div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div class="rise" style="width: 96px; height: 12px; background: #3a3631; animation-delay: 0.76s;"></div>
+        <div class="rise" style="width: 104px; height: 14px; background: #1d1f21; animation-delay: 0.8s;"></div>
+        <div class="rise" style="width: 88px; height: 11px; background: #2a2724; animation-delay: 0.84s;"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="rule" style="height: 1px; flex-grow: 1; background: #f2f0eb; opacity: 0.14; animation-delay: 0.4s;"></span>
+      <span style="font-size: 15px; font-style: italic; color: #3a3631; flex-shrink: 0;">+ herramientas, testing…</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; right: 74px; top: 176px; width: 480px; display: flex; flex-direction: column; gap: 22px;">
+    <span class="rise" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.035em; color: #b9b6ae; animation-delay: 0.15s;">Cada libro es<br>una tecnología.</span>
+    <span class="rise" style="font-size: 20px; font-style: italic; font-weight: 300; line-height: 1.45; color: #6f6c66; max-width: 380px; animation-delay: 0.3s;">El grosor del lomo son los años. Sacás uno y te cuenta dónde lo usaste de verdad.</span>
+
+    <div class="panel" style="display: flex; flex-direction: column; gap: 14px; padding-top: 26px;">
+      <span style="height: 1px; background: #ff4d1f;"></span>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 82px; line-height: 0.9; letter-spacing: -0.05em; color: #ff4d1f;">AWS</span>
+        <span style="font-family: Newsreader, serif; font-style: italic; font-size: 40px; color: #6f6c66; line-height: 1;">3 años</span>
+      </div>
+      <span style="font-size: 19px; font-style: italic; font-weight: 300; line-height: 1.5; color: #b9b6ae;">Qué servicios usás de verdad y en qué proyecto. Una línea honesta vale más que diez logos.</span>
+      <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #6f6c66;">nivel real</span>
+        <span style="display: flex; gap: 4px; flex-grow: 1;">
+          <span style="height: 2px; flex-grow: 1; background: #ff4d1f;"></span>
+          <span style="height: 2px; flex-grow: 1; background: #ff4d1f;"></span>
+          <span style="height: 2px; flex-grow: 1; background: #ff4d1f;"></span>
+          <span style="height: 2px; flex-grow: 1; background: #2a2724;"></span>
+          <span style="height: 2px; flex-grow: 1; background: #2a2724;"></span>
+        </span>
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #6f6c66;">3/5</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="rise" style="position: absolute; left: 74px; bottom: 62px; font-size: 17px; font-style: italic; color: #6f6c66; animation-delay: 0.95s;">← volver al aula</span>
+
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.05; mix-blend-mode: overlay; pointer-events: none;">
+    <filter id="grainE"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainE)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

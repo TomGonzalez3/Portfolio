@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #f2b134; } a:hover { color: #d99a20; }
+
+    @keyframes lampBreathe { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes paperDrop   { from { opacity: 0; transform: translateY(-38px) rotate(var(--r, 0deg)) scale(1.03); }
+                             to   { opacity: 1; transform: translateY(0)     rotate(var(--r, 0deg)) scale(1); } }
+    @keyframes paperHover  { 0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0)     scale(1); }
+                             50%      { transform: rotate(var(--r, 0deg)) translateY(-14px) scale(1.03); } }
+    @keyframes cornerFlap  { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+    @keyframes zoomSettle  { from { transform: scale(1.05); } to { transform: scale(1); } }
+
+    .lamp   { animation: lampBreathe 8s ease-in-out infinite; }
+    .paper  { animation: paperDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .lifted { animation: paperDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+                         paperHover 5.5s ease-in-out 1s infinite; }
+    .corner { animation: cornerFlap 6s ease-in-out infinite; transform-origin: top right; }
+    .settle { animation: zoomSettle 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  </style>
+</helmet>
+<div class="settle" style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #14322c; font-family: 'Space Grotesk', system-ui, sans-serif; color: #eef3f0;">
+
+  <div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(96deg, rgba(0,0,0,0.16) 0 3px, transparent 3px 26px), radial-gradient(ellipse at 50% 40%, #1c443c, #0b201d 78%);"></div>
+  <div class="lamp" style="position: absolute; right: -120px; top: -160px; width: 900px; height: 760px; background: radial-gradient(ellipse at 62% 34%, rgba(242,177,52,0.34), rgba(242,177,52,0.10) 44%, transparent 72%); pointer-events: none;"></div>
+
+  <div style="position: absolute; top: 34px; left: 46px; display: flex; flex-direction: column; gap: 2px;">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #f2b134;">Toma 2 — escritorio</span>
+    <span style="font-size: 32px; font-weight: 700; line-height: 1.1;">Lo que hay sobre la mesa</span>
+    <span style="font-size: 13px; color: #9fb8b3;">Cada apunte es un proyecto. Levantás uno y lo leés entero.</span>
+  </div>
+
+  <span style="position: absolute; top: 40px; right: 46px; display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #9fb8b3; border: 1px solid #3d6f68; padding: 6px 11px;">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9fb8b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    Volver al aula
+  </span>
+
+  <div class="paper" style="--r: -4deg; position: absolute; left: 62px; top: 168px; width: 322px; height: 404px; transform: rotate(-4deg); background: #f4efe2; background-image: linear-gradient(#ddd5c1 1px, transparent 1px); background-size: 100% 24px; box-shadow: 0 18px 34px rgba(0,0,0,0.42); padding: 20px; box-sizing: border-box; color: #1d2320; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.05s;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">T.P. 01</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">[año]</span>
+    </div>
+    <span style="font-family: Kalam, cursive; font-size: 30px; font-weight: 700; line-height: 1.1;">[Proyecto 01]</span>
+    <span style="font-size: 12.5px; line-height: 1.55; color: #4a463d;">[Qué problema resuelve, en dos líneas. Sin adjetivos de marketing.]</span>
+    <svg viewBox="0 0 280 118" width="100%" height="118" fill="none" stroke="#2b3a67" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+      <rect x="6" y="8" width="268" height="102" rx="4"/>
+      <path d="M6 30h268M78 30v80"/>
+      <path d="M18 46h44M18 60h34M18 74h44"/>
+      <rect x="96" y="46" width="72" height="46" rx="3"/>
+      <rect x="184" y="46" width="72" height="46" rx="3"/>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;">
+      <span style="border: 1px solid #2b3a67; color: #2b3a67; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #2b3a67; color: #2b3a67; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #2b3a67; color: #2b3a67; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+    </div>
+  </div>
+
+  <div class="paper" style="--r: 3deg; position: absolute; left: 352px; top: 132px; width: 322px; height: 404px; transform: rotate(3deg); background: #efe9db; background-image: linear-gradient(#ddd5c1 1px, transparent 1px); background-size: 100% 24px; box-shadow: 0 18px 34px rgba(0,0,0,0.42); padding: 20px; box-sizing: border-box; color: #1d2320; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.18s;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">T.P. 02</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">[año]</span>
+    </div>
+    <span style="font-family: Kalam, cursive; font-size: 30px; font-weight: 700; line-height: 1.1;">[Proyecto 02]</span>
+    <span style="font-size: 12.5px; line-height: 1.55; color: #4a463d;">[Qué construiste y para quién. Un número real si lo tenés.]</span>
+    <svg viewBox="0 0 280 118" width="100%" height="118" fill="none" stroke="#b3261e" stroke-width="1.6" stroke-linecap="round" opacity="0.72">
+      <circle cx="60" cy="60" r="30"/>
+      <circle cx="152" cy="34" r="18"/>
+      <circle cx="164" cy="94" r="22"/>
+      <circle cx="240" cy="60" r="16"/>
+      <path d="M90 60h44M170 50l-8 24M186 88l38-20"/>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;">
+      <span style="border: 1px solid #b3261e; color: #b3261e; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #b3261e; color: #b3261e; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+    </div>
+  </div>
+
+  <div class="paper lifted" style="--r: -2deg; position: absolute; left: 646px; top: 190px; width: 336px; height: 412px; transform: rotate(-2deg); background: #fbf7ee; background-image: linear-gradient(#ddd5c1 1px, transparent 1px); background-size: 100% 24px; box-shadow: 0 34px 56px rgba(0,0,0,0.55); padding: 20px; box-sizing: border-box; color: #1d2320; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.3s, 1.3s;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">T.P. 03</span>
+      <span style="border: 1px solid #b3261e; color: #b3261e; padding: 1px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(3deg);">Destacado</span>
+    </div>
+    <span style="font-family: Kalam, cursive; font-size: 32px; font-weight: 700; line-height: 1.1;">[Proyecto 03]</span>
+    <span style="font-size: 12.5px; line-height: 1.55; color: #4a463d;">[El que mejor te representa. Qué decidiste y por qué, no solo qué usaste.]</span>
+    <svg viewBox="0 0 292 122" width="100%" height="122" fill="none" stroke="#1d6b57" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+      <path d="M10 104 L58 68 L104 84 L152 40 L202 56 L252 18"/>
+      <path d="M10 112h272"/>
+      <g stroke-dasharray="4 5"><path d="M58 104V68M104 104V84M152 104V40M202 104V56M252 104V18"/></g>
+      <circle cx="152" cy="40" r="5" fill="#1d6b57"/>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;">
+      <span style="border: 1px solid #1d6b57; color: #1d6b57; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #1d6b57; color: #1d6b57; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #1d6b57; color: #1d6b57; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="margin-left: auto; font-family: Kalam, cursive; font-size: 19px; color: #b3261e;">abrir →</span>
+    </div>
+  </div>
+
+  <div class="paper" style="--r: 6deg; position: absolute; left: 958px; top: 152px; width: 292px; height: 396px; transform: rotate(6deg); background: #f4efe2; background-image: linear-gradient(#ddd5c1 1px, transparent 1px); background-size: 100% 24px; box-shadow: 0 16px 30px rgba(0,0,0,0.4); padding: 20px; box-sizing: border-box; color: #1d2320; display: flex; flex-direction: column; gap: 12px; animation-delay: 0.42s;">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: #8a8271;">T.P. 04</span>
+    <span style="font-family: Kalam, cursive; font-size: 28px; font-weight: 700; line-height: 1.1;">[Proyecto 04]</span>
+    <span style="font-size: 12.5px; line-height: 1.55; color: #4a463d;">[Uno chico pero tuyo. Los experimentos también cuentan.]</span>
+    <svg viewBox="0 0 250 108" width="100%" height="108" fill="none" stroke="#5b4a86" stroke-width="1.6" stroke-linecap="round" opacity="0.72">
+      <rect x="8" y="10" width="98" height="88" rx="4"/>
+      <rect x="122" y="10" width="120" height="40" rx="4"/>
+      <rect x="122" y="58" width="120" height="40" rx="4"/>
+      <path d="M22 34h70M22 52h48M22 70h70"/>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;">
+      <span style="border: 1px solid #5b4a86; color: #5b4a86; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+      <span style="border: 1px solid #5b4a86; color: #5b4a86; padding: 2px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;">[tech]</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 150px; bottom: 96px; width: 210px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, #f2b134 0 74%, #d9d2c2 74% 88%, #3d3a33 88% 100%); transform: rotate(-7deg); box-shadow: 0 6px 12px rgba(0,0,0,0.45);"></div>
+  <div style="position: absolute; left: 452px; bottom: 62px; width: 92px; height: 92px; border-radius: 50%; border: 7px solid rgba(120, 78, 40, 0.32);"></div>
+  <div style="position: absolute; right: 232px; bottom: 78px; width: 56px; height: 14px; border-radius: 3px; background: #d9d2c2; transform: rotate(4deg); box-shadow: 0 5px 10px rgba(0,0,0,0.4);"></div>
+
+  <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #9fb8b3;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9fb8b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l13 7-5.6 1.9L10 19z"/></svg>
+    <span>Pasá el mouse: el apunte se levanta — clic: se abre completo</span>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

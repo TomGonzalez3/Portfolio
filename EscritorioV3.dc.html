@@ -1,0 +1,263 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes dropIn   { 0%   { opacity: 0; transform: translateY(-46px) scale(1.04); }
+                          100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes floatY   { 0%, 100% { transform: translateY(0); }
+                          50%      { transform: translateY(-16px); } }
+    @keyframes wiggle   { 0%, 100% { transform: rotate(var(--w, -5deg)); }
+                          50%      { transform: rotate(calc(var(--w, -5deg) + 7deg)); } }
+                          86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1000; } }
+    @keyframes popIn    { 0%   { opacity: 0; transform: translateY(22px) scale(0.94); }
+                          100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes wormPeek { 0%, 100% { transform: rotate(var(--w, -7deg)); }
+                          50%      { transform: rotate(calc(var(--w, -7deg) + 9deg)); } }
+
+    /* Three layers on purpose. The entrance animation fills forwards and keeps
+       writing `transform`, and an animated value always beats a transition —
+       so the hover lift cannot share an element with it. Outer = entrance,
+       middle = the idle float, inner = the rotation and the hover response. */
+    .paper  { opacity: 0; appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+              position: absolute; display: block; text-align: left;
+              animation: dropIn 0.9s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .paper:focus-visible { outline: none; }
+    .fl     { display: block; width: 100%; height: 100%; }
+    .fl.idle { animation: floatY 5.5s ease-in-out 1.4s infinite; }
+    .paper:hover .fl.idle, .paper:focus-visible .fl.idle { animation-play-state: paused; }
+    .pg     { position: relative; box-sizing: border-box; width: 100%; height: 100%;
+              display: flex; flex-direction: column; gap: 10px;
+              background: #f7f1df; background-image: linear-gradient(#cfd8e8 1px, transparent 1px);
+              background-size: 100% 26px; border: 3px solid #17130f;
+              box-shadow: 6px 8px 0 rgba(23,19,15,0.22);
+              transform: rotate(var(--r, 0deg));
+              transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 260ms ease; }
+    .paper:hover .pg, .paper:focus-visible .pg {
+              transform: rotate(calc(var(--r, 0deg) * 0.35)) translateY(-16px) scale(1.035);
+              box-shadow: 14px 20px 0 rgba(23,19,15,0.32); }
+    .paper:active .pg { transform: rotate(var(--r, 0deg)) translateY(-4px) scale(1.005); }
+
+    .pop    { opacity: 0; animation: popIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .wig    { animation: wiggle 3.5s ease-in-out infinite; }
+    .worm   { animation: wormPeek 4.2s ease-in-out infinite; }
+    .tape   { position: absolute; width: 62px; height: 22px; background: rgba(255,207,45,0.75);
+              border-left: 2px dashed rgba(23,19,15,0.25); border-right: 2px dashed rgba(23,19,15,0.25); }
+    .tag    { border: 2px solid #17130f; padding: 1px 8px; font-family: 'Shantell Sans', cursive;
+              font-size: 12px; font-weight: 600; }
+    .goto   { font-family: 'Shantell Sans', cursive; font-size: 15px; font-weight: 700; color: #1b4fd8;
+              transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); display: inline-block; }
+    .paper:hover .goto, .paper:focus-visible .goto { transform: translateX(7px); }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #c98f4e; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wobD" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <g data-decor="grain">
+      <g stroke="#a8763f" stroke-width="3" opacity="0.55" filter="url(#wobD)">
+        <path d="M0 70 L1280 62 M0 190 L1280 178 M0 320 L1280 312 M0 452 L1280 440 M0 580 L1280 574 M0 708 L1280 700"/>
+      </g>
+    </g>
+
+    <g filter="url(#wobD)">
+      <path d="M64 512 Q 70 486 108 486 L336 486 Q 372 486 376 512 L376 610 Q 372 636 336 636 L108 636 Q 70 636 64 610 Z" fill="#0aa85f" stroke="#17130f" stroke-width="4"/>
+      <path d="M64 528 L376 528" stroke="#17130f" stroke-width="4"/>
+      <circle cx="220" cy="582" r="9" fill="#17130f"/>
+      <path d="M92 500 L348 500" stroke="#f7f1df" stroke-width="3" opacity="0.5"/>
+    </g>
+
+    <g filter="url(#wobD)">
+      <g class="wig" style="--w: -18deg; transform-origin: 132px 452px;">
+        <rect x="122" y="404" width="15" height="52" rx="4" fill="#ff3d8b" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M122 404 L137 404 L129.5 386 Z" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g class="wig" style="--w: 8deg; transform-origin: 172px 456px;">
+        <rect x="163" y="414" width="15" height="46" rx="4" fill="#1b4fd8" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M163 414 L178 414 L170.5 396 Z" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g class="wig" style="--w: -6deg; transform-origin: 214px 450px;">
+        <rect x="205" y="400" width="15" height="54" rx="4" fill="#ff6b2c" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M205 400 L220 400 L212.5 382 Z" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g class="wig" style="--w: 14deg; transform-origin: 256px 454px;">
+        <rect x="247" y="410" width="15" height="48" rx="4" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M247 410 L262 410 L254.5 392 Z" fill="#f7f1df" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g class="wig" style="--w: -11deg; transform-origin: 300px 448px;">
+        <rect x="291" y="396" width="15" height="56" rx="4" fill="#8fc7f0" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M291 396 L306 396 L298.5 378 Z" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <g filter="url(#wobD)">
+      <rect x="70" y="676" width="330" height="42" rx="5" fill="#ffcf2d" stroke="#17130f" stroke-width="4"/>
+      <path d="M100 676 L100 700 M130 676 L130 690 M160 676 L160 700 M190 676 L190 690 M220 676 L220 700 M250 676 L250 690 M280 676 L280 700 M310 676 L310 690 M340 676 L340 700 M370 676 L370 690" stroke="#17130f" stroke-width="2.5"/>
+    </g>
+
+    <!-- The apple read as hanging because nothing tied it to the desk: a bare
+         circle with a stem, floating on the wood. It now has a contact shadow
+         pooled under it and a squashed base, so it sits. The worm poking out of
+         the bite hole is a proper cartoon one — outlined tube body with segment
+         creases, big round eyes and a grin — not a bent stick with a dot. -->
+    <g>
+      <ellipse cx="1174" cy="722" rx="52" ry="11" fill="#a8763f" opacity="0.5"/>
+      <g filter="url(#wobD)">
+        <path d="M1174 626 C 1214 626, 1228 656, 1226 682 C 1224 708, 1202 722, 1174 722
+                 C 1146 722, 1124 708, 1122 682 C 1120 656, 1134 626, 1174 626 Z"
+              fill="#ff3d8b" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M1174 626 C 1164 606, 1178 596, 1186 610" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M1188 614 Q 1216 600 1222 622 Q 1200 630 1188 614 Z" fill="#0aa85f" stroke="#17130f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M1146 654 Q 1156 644 1168 650" stroke="#f7f1df" stroke-width="3.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+        <ellipse cx="1203" cy="678" rx="16" ry="15" fill="#6b3f1c" stroke="#17130f" stroke-width="3"/>
+        <path d="M1192 670 Q 1200 676 1196 684" stroke="#4a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="worm" style="--w: -6deg; transform-origin: 1203px 680px;">
+          <!-- the dark stroke under the light one is what gives a flat path an
+               outline; a single stroke reads as a wire, not a body -->
+          <path d="M1199 686 C 1215 692, 1219 672, 1233 663" stroke="#17130f" stroke-width="20"
+                fill="none" stroke-linecap="round"/>
+          <path d="M1199 686 C 1215 692, 1219 672, 1233 663" stroke="#7ec850" stroke-width="14"
+                fill="none" stroke-linecap="round"/>
+          <path d="M1208 690 L1210 683 M1216 686 L1215 679 M1222 677 L1220 671"
+                stroke="#4f9a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="1247" cy="655" r="15" fill="#7ec850" stroke="#17130f" stroke-width="3.5"/>
+          <circle cx="1242" cy="650" r="6.6" fill="#fffdf5" stroke="#17130f" stroke-width="2.2"/>
+          <circle cx="1256" cy="652" r="6.6" fill="#fffdf5" stroke="#17130f" stroke-width="2.2"/>
+          <circle cx="1243" cy="651.5" r="3" fill="#17130f"/>
+          <circle cx="1257" cy="653.5" r="3" fill="#17130f"/>
+          <path d="M1240 663 Q 1248 673 1257 664 Q 1248 668 1240 663 Z" fill="#17130f"/>
+          <rect x="1246" y="663.5" width="4.4" height="3.4" rx="1" fill="#fffdf5"/>
+        </g>
+      </g>
+    </g>
+
+    <g filter="url(#wobD)">
+      <rect x="1116" y="150" width="42" height="88" rx="6" fill="#8fc7f0" stroke="#17130f" stroke-width="3.5"/>
+      <rect x="1122" y="140" width="30" height="14" rx="4" fill="#ff6b2c" stroke="#17130f" stroke-width="3"/>
+      <circle cx="1188" cy="196" r="26" fill="#f7f1df" stroke="#17130f" stroke-width="3.5"/>
+      <path d="M1176 186 L1200 206 M1200 186 L1176 206" stroke="#17130f" stroke-width="3"/>
+    </g>
+  </svg>
+
+  <div class="pop" style="position: absolute; left: 62px; top: 74px; display: flex; flex-direction: column; gap: 4px; animation-delay: 0.05s;">
+    <span style="font-family: Caprasimo, cursive; font-size: 60px; line-height: 0.92; color: #17130f; text-shadow: 4px 4px 0 #f7f1df;">Mis<br>proyectos</span>
+    <span style="font-family: 'Shantell Sans', cursive; font-size: 19px; font-weight: 500; font-style: italic; color: #17130f; padding-top: 8px; max-width: 232px; line-height: 1.4;">todo lo que quedó sobre la mesa — hacé clic en una carpeta</span>
+  </div>
+
+  <button class="paper" data-project="p1" style="left: 396px; top: 148px; width: 274px; height: 372px; animation-delay: 0.15s;">
+    <span class="fl">
+      <span class="pg" style="--r: -5deg; padding: 22px 20px;">
+        <span class="tape" style="left: -18px; top: 24px; transform: rotate(-38deg);"></span>
+        <span style="font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; color: #ff3d8b;">T.P. 01</span>
+        <span style="font-family: Caprasimo, cursive; font-size: 27px; line-height: 1;">Proyecto uno</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 14px; line-height: 1.5;">qué problema resuelve <span style="border-bottom: 2px solid #ff3d8b; padding: 0 30px;"></span></span>
+        <svg viewBox="0 0 230 108" width="100%" height="104" fill="none" stroke="#1b4fd8" stroke-width="3" stroke-linecap="round">
+          <rect x="6" y="8" width="218" height="92" rx="5"/>
+          <path d="M6 32 L224 32 M66 32 L66 100"/>
+          <path d="M20 50 L52 50 M20 64 L44 64"/>
+          <rect x="84" y="48" width="58" height="38" rx="4" stroke="#ff6b2c"/>
+          <rect x="156" y="48" width="52" height="38" rx="4" stroke="#0aa85f"/>
+        </svg>
+        <span style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; align-items: center;">
+          <span class="tag" style="background: #ffcf2d;">tech</span>
+          <span class="tag" style="background: #8fc7f0;">tech</span>
+          <span class="tag" style="background: #ff6b2c; color: #f7f1df;">tech</span>
+          <span class="goto" style="margin-left: auto;">abrir →</span>
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <button class="paper" data-project="p2" style="left: 690px; top: 118px; width: 288px; height: 392px; animation-delay: 0.28s;">
+    <span class="fl idle">
+      <span class="pg" style="--r: 3deg; padding: 22px 20px; box-shadow: 10px 14px 0 rgba(23,19,15,0.3);">
+        <span class="tape" style="right: -20px; top: 30px; transform: rotate(34deg);"></span>
+        <span style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; color: #ff3d8b;">T.P. 02</span>
+          <span style="display: inline-block; transform: rotate(6deg); background: #ff3d8b; color: #f7f1df; border: 2px solid #17130f; padding: 1px 8px; font-family: 'Shantell Sans', cursive; font-size: 12px; font-weight: 700;">el mejor</span>
+        </span>
+        <span style="font-family: Caprasimo, cursive; font-size: 29px; line-height: 1;">Proyecto dos</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 14px; line-height: 1.5;">qué decidiste y por qué <span style="border-bottom: 2px solid #0aa85f; padding: 0 26px;"></span></span>
+        <svg viewBox="0 0 244 112" width="100%" height="110" fill="none" stroke-linecap="round">
+          <path d="M8 96 L54 62 L98 78 L144 34 L192 50 L236 14" stroke="#0aa85f" stroke-width="3.5"/>
+          <path d="M8 104 L236 104" stroke="#17130f" stroke-width="3"/>
+          <g stroke="#17130f" stroke-width="2" stroke-dasharray="4 5"><path d="M54 96V62M98 96V78M144 96V34M192 96V50"/></g>
+          <circle cx="144" cy="34" r="6" fill="#ff3d8b" stroke="#17130f" stroke-width="2.5"/>
+        </svg>
+        <span style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; align-items: center;">
+          <span class="tag" style="background: #0aa85f; color: #f7f1df;">tech</span>
+          <span class="tag" style="background: #ffcf2d;">tech</span>
+          <span class="goto" style="margin-left: auto;">abrir →</span>
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <button class="paper" data-project="p3" style="left: 1000px; top: 168px; width: 240px; height: 356px; animation-delay: 0.4s;">
+    <span class="fl">
+      <span class="pg" style="--r: -3deg; padding: 20px 18px;">
+        <span class="tape" style="left: 50%; top: -12px; margin-left: -31px; transform: rotate(-6deg);"></span>
+        <span style="font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px; color: #ff3d8b;">T.P. 03</span>
+        <span style="font-family: Caprasimo, cursive; font-size: 25px; line-height: 1;">Proyecto tres</span>
+        <span style="font-family: 'Shantell Sans', cursive; font-size: 14px; line-height: 1.5;">uno chico pero tuyo <span style="border-bottom: 2px solid #1b4fd8; padding: 0 22px;"></span></span>
+        <svg viewBox="0 0 200 104" width="100%" height="100" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linecap="round">
+          <circle cx="48" cy="52" r="26"/>
+          <circle cx="126" cy="28" r="16"/>
+          <circle cx="138" cy="80" r="19"/>
+          <path d="M74 52 L110 52 M132 44 L128 62 M146 66 L178 46" stroke="#17130f"/>
+          <circle cx="184" cy="42" r="9" fill="#ffcf2d" stroke="#17130f"/>
+        </svg>
+        <span style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; align-items: center;">
+          <span class="tag" style="background: #1b4fd8; color: #f7f1df;">tech</span>
+          <span class="tag" style="background: #f7f1df;">tech</span>
+          <span class="goto" style="margin-left: auto;">abrir →</span>
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <!-- A pink loop used to be scribbled round the middle folder. With the
+       folders generated it circled whichever project happened to land in
+       that slot, which is not what a circle means. -->
+
+  <div class="pop" style="position: absolute; left: 62px; bottom: 46px; display: flex; align-items: center; gap: 10px; animation-delay: 0.9s;">
+    <span data-backchip style="--rot: -3deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">← volver al aula</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 62px; top: 74px; animation-delay: 0.95s;">
+    <span style="display: inline-block; transform: rotate(4deg); background: #1b4fd8; color: #f7f1df; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">clase 02 · el escritorio</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.06) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.17; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainD"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainD)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

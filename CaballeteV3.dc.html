@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes popIn   { 0%   { opacity: 0; transform: translateY(22px) scale(0.94); }
+                         100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes sheetIn { 0%   { opacity: 0; transform: translateY(-30px) rotate(-1deg) scale(1.02); }
+                         100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } }
+    @keyframes chipIn  { 0%   { opacity: 0; transform: translateX(26px) scale(0.9); }
+                         100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes talk    { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+    @keyframes nod     { 0%, 100% { transform: translateY(0) rotate(-1deg); }
+                         50%      { transform: translateY(-3px) rotate(1.5deg); } }
+
+    .pop   { opacity: 0; animation: popIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .sheet { opacity: 0; animation: sheetIn 0.9s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .chip  { opacity: 0; animation: chipIn 0.7s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+
+    /* the docente giving the consigna: the pointer hand keeps talking and the
+       head nods, so the figure reads as explaining rather than as a sticker */
+    .arm   { animation: talk 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+    .head  { animation: nod 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+
+    /* every control lifts off the page under the pointer — the same cue the
+       classroom objects use, so a button never looks like flat decoration */
+    .ink, .nib, .act {
+      appearance: none; padding: 0; border: 3px solid #17130f; box-shadow: 3px 3px 0 #17130f;
+      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease; }
+    .ink:hover, .nib:hover, .act:hover,
+    .ink:focus-visible, .nib:focus-visible, .act:focus-visible {
+      transform: translate(-2px, -4px); box-shadow: 7px 8px 0 #17130f; outline: none; }
+    .ink:active, .nib:active, .act:active {
+      transform: translate(2px, 2px); box-shadow: 1px 1px 0 #17130f; }
+
+    .ink   { width: 46px; height: 46px; }
+    /* Selected marker = a paper ring inside a dark ring. A single dark ring
+       vanished on the black crayon, so you could not tell which one you were
+       holding; two rings of opposite value always leave one of them visible,
+       whatever colour sits underneath. */
+    .ink.sel { transform: translate(-2px, -5px) scale(1.06);
+               box-shadow: 0 0 0 3px #f7f1df inset, 0 0 0 6px #17130f inset, 7px 9px 0 #17130f; }
+
+    .nib   { background: #f7f1df; display: flex; align-items: center; justify-content: center;
+             width: 46px; height: 34px; }
+    .nib.sel { background: #ffcf2d; box-shadow: 0 0 0 3px #17130f inset, 6px 7px 0 #17130f;
+               transform: translate(-1px, -3px); }
+    .act   { padding: 7px 0; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 15px;
+             color: #17130f; width: 100%; }
+    .act.sel { box-shadow: 0 0 0 3px #17130f inset, 6px 7px 0 #17130f; transform: translate(-1px, -3px); }
+
+    .lbl   { font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 14px; color: #17130f; }
+    .tape  { position: absolute; width: 74px; height: 26px; background: rgba(255,207,45,0.8);
+             border-left: 2px dashed rgba(23,19,15,0.25); border-right: 2px dashed rgba(23,19,15,0.25); }
+
+    /* "qué tenés en la mano": names the current crayon in words, because a
+       swatch alone is ambiguous once you have been staring at the sheet */
+    .hand  { display: flex; align-items: center; gap: 8px; border: 3px solid #17130f;
+             background: #f7f1df; box-shadow: 3px 3px 0 #17130f; padding: 6px 9px; }
+    .hand-dot { width: 20px; height: 20px; border: 3px solid #17130f; flex: none; }
+    .hand-txt { font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 13px; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wobK" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.027" numOctaves="2" seed="31" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <g data-decor="floor">
+      <rect x="0" y="726" width="1280" height="74" fill="#e6dcc2"/>
+      <g stroke="#17130f" stroke-width="3" opacity="0.45" filter="url(#wobK)">
+        <path d="M0 726 L1280 726"/>
+        <path d="M240 726 L196 800 M620 726 L620 800 M1000 726 L1046 800"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="pop" style="position: absolute; left: 44px; top: 26px; animation-delay: 0.05s;">
+    <svg width="132" height="140" viewBox="0 0 132 140" fill="none">
+      <g class="arm">
+        <path d="M92 98 Q 106 78 96 60" stroke="#17130f" stroke-width="16" stroke-linecap="round"/>
+        <path d="M92 98 Q 106 78 96 60" stroke="#1b4fd8" stroke-width="10" stroke-linecap="round"/>
+        <path d="M112 12 L98 56" stroke="#17130f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M115 6 L110 22" stroke="#ff3d8b" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="96" cy="58" r="9" fill="#f7f1df" stroke="#17130f" stroke-width="3"/>
+      </g>
+      <path d="M28 140 L33 100 Q 39 84 57 82 L77 82 Q 95 84 101 100 L106 140 Z" fill="#1b4fd8" stroke="#17130f" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M57 82 L67 98 L77 82" fill="#f7f1df" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
+      <g class="head">
+        <circle cx="66" cy="50" r="28" fill="#f7f1df" stroke="#17130f" stroke-width="3.5"/>
+        <path d="M38 46 Q 40 16 66 16 Q 92 16 94 46 Q 85 33 66 35 Q 47 33 38 46 Z" fill="#17130f"/>
+        <circle cx="55" cy="51" r="9.5" stroke="#17130f" stroke-width="3" fill="none"/>
+        <circle cx="79" cy="51" r="9.5" stroke="#17130f" stroke-width="3" fill="none"/>
+        <path d="M64.5 51 L69.5 51 M45.5 51 L38 48 M88.5 51 L94 49" stroke="#17130f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M57 64 Q 66 72 76 64" stroke="#17130f" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 192px; top: 30px; width: 872px; background: #fffdf5; border: 4px solid #17130f; box-shadow: 7px 8px 0 #17130f; padding: 16px 22px 18px; box-sizing: border-box; animation-delay: 0.12s;">
+    <svg width="26" height="34" viewBox="0 0 26 34" style="position: absolute; left: -26px; top: 40px;">
+      <path d="M26 4 L2 18 L26 32 Z" fill="#fffdf5" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M26 6 L26 30" stroke="#fffdf5" stroke-width="6"/>
+    </svg>
+    <span style="display: block; font-family: Caprasimo, cursive; font-size: 34px; line-height: 1; text-shadow: 3px 3px 0 #ffcf2d;">Bueno, hoy dibujamos.</span>
+    <span style="display: block; font-family: 'Shantell Sans', cursive; font-size: 17px; font-weight: 500; line-height: 1.5; padding-top: 8px;">Elegí un crayón, elegí el grosor y arrancá. Si te mandás un moco está la goma. Ojo: <strong>esto no se guarda en ningún lado</strong> — al recargar, la hoja vuelve en blanco.</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 46px; top: 40px; animation-delay: 0.18s;">
+    <span style="display: inline-block; transform: rotate(3deg); background: #ff6b2c; color: #f7f1df; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">clase 05</span>
+  </div>
+
+  <div class="sheet" style="position: absolute; left: 60px; top: 196px; width: 900px; height: 492px; background: #fffdf5; border: 4px solid #17130f; box-shadow: 8px 10px 0 rgba(23,19,15,0.25); animation-delay: 0.24s;">
+    <span class="tape" style="left: -22px; top: 26px; transform: rotate(-40deg);"></span>
+    <span class="tape" style="right: -22px; top: 26px; transform: rotate(40deg);"></span>
+    <canvas id="draw-canvas" width="1800" height="984" style="display: block; width: 100%; height: 100%; touch-action: none;"></canvas>
+  </div>
+
+  <div style="position: absolute; left: 1000px; top: 196px; width: 220px; display: flex; flex-direction: column; gap: 13px;">
+
+    <span class="chip lbl" style="animation-delay: 0.30s;">crayones</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+      <button class="chip ink sel" data-ink="#17130f" data-name="negro" aria-label="crayón negro" style="background: #17130f; animation-delay: 0.34s;"></button>
+      <button class="chip ink" data-ink="#ff3d8b" data-name="rosa" aria-label="crayón rosa" style="background: #ff3d8b; animation-delay: 0.38s;"></button>
+      <button class="chip ink" data-ink="#ffcf2d" data-name="amarillo" aria-label="crayón amarillo" style="background: #ffcf2d; animation-delay: 0.42s;"></button>
+      <button class="chip ink" data-ink="#1b4fd8" data-name="azul" aria-label="crayón azul" style="background: #1b4fd8; animation-delay: 0.46s;"></button>
+      <button class="chip ink" data-ink="#0aa85f" data-name="verde" aria-label="crayón verde" style="background: #0aa85f; animation-delay: 0.50s;"></button>
+      <button class="chip ink" data-ink="#ff6b2c" data-name="naranja" aria-label="crayón naranja" style="background: #ff6b2c; animation-delay: 0.54s;"></button>
+    </div>
+
+    <div class="chip hand" id="hand-chip" style="animation-delay: 0.58s;">
+      <span class="hand-dot" id="hand-dot" style="background: #17130f;"></span>
+      <span class="hand-txt" id="hand-txt">en la mano: negro</span>
+    </div>
+
+    <span class="chip lbl" style="padding-top: 2px; animation-delay: 0.62s;">grosor</span>
+    <div style="display: flex; gap: 10px;">
+      <button class="chip nib" data-size="8" aria-label="trazo fino" style="animation-delay: 0.66s;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #17130f; display: block;"></span>
+      </button>
+      <button class="chip nib sel" data-size="18" aria-label="trazo medio" style="animation-delay: 0.70s;">
+        <span style="width: 15px; height: 15px; border-radius: 50%; background: #17130f; display: block;"></span>
+      </button>
+      <button class="chip nib" data-size="34" aria-label="trazo grueso" style="animation-delay: 0.74s;">
+        <span style="width: 24px; height: 24px; border-radius: 50%; background: #17130f; display: block;"></span>
+      </button>
+    </div>
+
+    <button class="chip act" data-tool="eraser" style="background: #f7f1df; margin-top: 6px; animation-delay: 0.80s;">goma de borrar</button>
+    <button class="chip act" data-action="clear" style="background: #ff3d8b; color: #f7f1df; animation-delay: 0.84s;">borrar todo</button>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 60px; bottom: 34px; animation-delay: 0.9s;">
+    <span data-backchip style="--rot: -3deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">← volver al aula</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.055) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.15; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainK"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainK)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

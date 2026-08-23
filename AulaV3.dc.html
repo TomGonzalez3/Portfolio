@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes swayBunting { 0%, 100% { transform: rotate(-0.7deg) translateY(0); }
+                             50%      { transform: rotate(0.7deg) translateY(3px); } }
+    @keyframes flyPlane    { 0%   { offset-distance: 0%; opacity: 0; }
+                             8%   { opacity: 1; }
+                             92%  { opacity: 1; }
+                             100% { offset-distance: 100%; opacity: 0; } }
+    @keyframes planeFlutter { 0%, 100% { transform: rotate(-3deg); }
+                              50%      { transform: rotate(3deg); } }
+    @keyframes spinRays    { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes popIn       { 0%   { opacity: 0; transform: translateY(26px) scale(0.94); }
+                             60%  { opacity: 1; transform: translateY(-5px) scale(1.015); }
+                             100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes scribbleIn  { 0%   { stroke-dashoffset: 900; }
+                             12%  { stroke-dashoffset: 0; }
+                             88%  { stroke-dashoffset: 0; }
+                             100% { stroke-dashoffset: 900; } }
+    @keyframes wiggle      { 0%, 100% { transform: rotate(var(--w, -6deg)); }
+                             50%      { transform: rotate(calc(var(--w, -6deg) + 5deg)); } }
+    @keyframes letterIn    { 0%   { opacity: 0; transform: translateY(38px) rotate(var(--lr, 0deg)) scale(0.8); }
+                             100% { opacity: 1; transform: translateY(0) rotate(var(--lr, 0deg)) scale(1); } }
+    @keyframes chalkLoop   { 0% { stroke-dashoffset: 700; } 16% { stroke-dashoffset: 0; }
+                             84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 700; } }
+
+    .bunting { animation: swayBunting 6s ease-in-out infinite; transform-origin: 640px 20px; }
+    .plane   { offset-path: path('M -180 120 C 120 70, 260 140, 480 95 C 700 60, 850 130, 1075 80 C 1275 40, 1450 100, 1720 -40');
+               offset-rotate: auto; offset-anchor: 0px 0px;
+               animation: flyPlane 16s ease-in-out infinite; }
+    /* fill-box keeps the rock centred on the plane itself — the default
+       (view-box) pivots around a point way off in the scene's coordinates */
+    .flutter { transform-box: fill-box; transform-origin: 50% 50%;
+               animation: planeFlutter 2.4s ease-in-out infinite; }
+    .rays    { animation: spinRays 46s linear infinite; transform-origin: 203px 279px; }
+    .pop     { opacity: 0; animation: popIn 0.9s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .ltr     { display: inline-block; opacity: 0; animation: letterIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .scribble{ stroke-dasharray: 900; animation: scribbleIn 11s ease-in-out infinite; }
+    .chalk   { stroke-dasharray: 700; animation: chalkLoop 9s ease-in-out infinite; }
+    .wig     { animation: wiggle 3.4s ease-in-out infinite; transform-origin: center; }
+  </style>
+</helmet>
+<div style="width: 1600px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1600 800" width="1600" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wob" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="wob2" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="19" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- for hardware small enough that the main wobble would eat it -->
+      <filter id="wobFine" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="31" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <g data-decor="floor">
+      <rect x="0" y="662" width="1600" height="138" fill="#e6dcc2"/>
+      <g stroke="#17130f" stroke-opacity="0.18" stroke-width="2" filter="url(#wob2)">
+        <path d="M0 662 L1600 662"/>
+        <path d="M80 662 L-367.6 800 M320 662 L21.6 800 M560 662 L410.8 800 M800 662 L800 800 M1040 662 L1189.2 800 M1280 662 L1578.4 800 M1520 662 L1967.6 800"/>
+      </g>
+    </g>
+
+    <g class="bunting" data-decor="bunting">
+      <path d="M0 20 Q 800 78 1600 20" stroke="#17130f" stroke-width="3" fill="none" filter="url(#wob2)"/>
+      <g filter="url(#wob)">
+        <path d="M31 23 L63 23 L47 61 Z" fill="#ff3d8b"/>
+        <path d="M125 29 L157 29 L141 67 Z" fill="#ffcf2d"/>
+        <path d="M219 35 L251 35 L235 73 Z" fill="#1b4fd8"/>
+        <path d="M313 39 L345 39 L329 77 Z" fill="#0aa85f"/>
+        <path d="M408 43 L440 43 L424 81 Z" fill="#ff6b2c"/>
+        <path d="M502 45 L534 45 L518 83 Z" fill="#ff3d8b"/>
+        <path d="M596 47 L628 47 L612 85 Z" fill="#ffcf2d"/>
+        <path d="M690 49 L722 49 L706 87 Z" fill="#1b4fd8"/>
+        <path d="M784 49 L816 49 L800 87 Z" fill="#0aa85f"/>
+        <path d="M878 49 L910 49 L894 87 Z" fill="#ff6b2c"/>
+        <path d="M972 47 L1004 47 L988 85 Z" fill="#ff3d8b"/>
+        <path d="M1066 45 L1098 45 L1082 83 Z" fill="#ffcf2d"/>
+        <path d="M1160 43 L1192 43 L1176 81 Z" fill="#1b4fd8"/>
+        <path d="M1255 39 L1287 39 L1271 77 Z" fill="#0aa85f"/>
+        <path d="M1349 35 L1381 35 L1365 73 Z" fill="#ff6b2c"/>
+        <path d="M1443 29 L1475 29 L1459 67 Z" fill="#ff3d8b"/>
+        <path d="M1537 23 L1569 23 L1553 61 Z" fill="#ffcf2d"/>
+      </g>
+    </g>
+
+    <g transform="translate(160,0)">
+
+    <!-- Lockers now own the whole column the window used to share with them
+         (top 246 instead of 412), so the bank reads as one full-height unit
+         rather than a box squeezed under another box. -->
+    <g id="obj-casilleros" class="obj" style="transform-origin: 168px 454px;">
+      <g filter="url(#wob)">
+        <!-- the carcass: one wooden bank, a dark recess behind the doors, and
+             the plinth it stands on -->
+        <rect x="56" y="246" width="225" height="416" fill="#c98f4e" stroke="#17130f" stroke-width="4"/>
+        <rect x="64" y="254" width="209" height="380" fill="#2b1d12"/>
+        <rect x="68" y="256" width="37" height="376" fill="#1b4fd8" stroke="#17130f" stroke-width="3"/>
+        <rect x="109" y="256" width="37" height="376" fill="#0aa85f" stroke="#17130f" stroke-width="3"/>
+        <rect x="150" y="256" width="37" height="376" fill="#ff3d8b" stroke="#17130f" stroke-width="3"/>
+        <rect x="191" y="256" width="37" height="376" fill="#ff6b2c" stroke="#17130f" stroke-width="3"/>
+        <rect x="232" y="256" width="37" height="376" fill="#ffcf2d" stroke="#17130f" stroke-width="3"/>
+        <rect x="60" y="636" width="217" height="18" fill="#a8763f" stroke="#17130f" stroke-width="3"/>
+      </g>
+      <!-- The hardware runs through a gentler wobble. Under the main filter a
+           3px louver is displaced by up to 1.7px - more than half its own
+           thickness - so the slots broke up into speckle and the whole bank
+           looked badly drawn rather than hand drawn. -->
+      <g filter="url(#wobFine)">
+        <g>
+          <rect x="76" y="268" width="21" height="13" rx="2" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5"/>
+          <rect x="75" y="298" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="75" y="302.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="75" y="308" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="75" y="312.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="75" y="318" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="75" y="322.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="75" y="328" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="75" y="332.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="93" y="420" width="6" height="30" rx="3" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <path d="M93 466 v-3.5 a3 3 0 0 1 6 0 v3.5" fill="none" stroke="#17130f" stroke-width="2"/>
+          <rect x="90" y="466" width="12" height="9" rx="2" fill="#ffcf2d" stroke="#17130f" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="117" y="268" width="21" height="13" rx="2" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <rect x="116" y="298" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="116" y="302.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="116" y="308" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="116" y="312.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="116" y="318" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="116" y="322.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="116" y="328" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="116" y="332.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="134" y="420" width="6" height="30" rx="3" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <path d="M134 466 v-3.5 a3 3 0 0 1 6 0 v3.5" fill="none" stroke="#17130f" stroke-width="2"/>
+          <rect x="131" y="466" width="12" height="9" rx="2" fill="#ff6b2c" stroke="#17130f" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="158" y="268" width="21" height="13" rx="2" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5"/>
+          <rect x="157" y="298" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="157" y="302.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="157" y="308" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="157" y="312.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="157" y="318" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="157" y="322.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="157" y="328" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="157" y="332.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="175" y="420" width="6" height="30" rx="3" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <path d="M175 466 v-3.5 a3 3 0 0 1 6 0 v3.5" fill="none" stroke="#17130f" stroke-width="2"/>
+          <rect x="172" y="466" width="12" height="9" rx="2" fill="#8fc7f0" stroke="#17130f" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="199" y="268" width="21" height="13" rx="2" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <rect x="198" y="298" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="198" y="302.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="198" y="308" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="198" y="312.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="198" y="318" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="198" y="322.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="198" y="328" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="198" y="332.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="216" y="420" width="6" height="30" rx="3" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <path d="M216 466 v-3.5 a3 3 0 0 1 6 0 v3.5" fill="none" stroke="#17130f" stroke-width="2"/>
+          <rect x="213" y="466" width="12" height="9" rx="2" fill="#0aa85f" stroke="#17130f" stroke-width="2"/>
+        </g>
+        <g>
+          <rect x="240" y="268" width="21" height="13" rx="2" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <rect x="239" y="298" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="239" y="302.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="239" y="308" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="239" y="312.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="239" y="318" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="239" y="322.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="239" y="328" width="23" height="3.6" rx="1.8" fill="#17130f"/>
+          <rect x="239" y="332.2" width="23" height="1.6" rx="0.8" fill="#f7f1df" opacity="0.4"/>
+          <rect x="257" y="420" width="6" height="30" rx="3" fill="#f7f1df" stroke="#17130f" stroke-width="2.5"/>
+          <path d="M257 466 v-3.5 a3 3 0 0 1 6 0 v3.5" fill="none" stroke="#17130f" stroke-width="2"/>
+          <rect x="254" y="466" width="12" height="9" rx="2" fill="#ff3d8b" stroke="#17130f" stroke-width="2"/>
+        </g>
+      </g>
+      <g class="wig" style="--w: -8deg; transform-origin: 168px 556px;">
+        <circle cx="168" cy="558" r="16" fill="#ff3d8b" stroke="#17130f" stroke-width="2.5"/>
+        <path d="M162 552 L174 564 M174 552 L162 564" stroke="#f7f1df" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="wig" style="--w: 7deg; transform-origin: 250px 566px;">
+        <path d="M236 560 L264 560 L250 584 Z" fill="#0aa85f" stroke="#17130f" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <g id="obj-pizarron" class="obj" style="transform-origin: 559px 371px;">
+    <g filter="url(#wob)">
+      <rect x="326" y="240" width="466" height="262" fill="#7a5a33"/>
+      <rect x="338" y="252" width="442" height="238" fill="#14563c"/>
+      <rect x="322" y="496" width="474" height="16" fill="#a8763f"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#wob2)">
+      <path class="chalk" d="M366 300 C 392 282, 410 318, 438 296 S 486 276, 510 302" stroke="#f7f1df" stroke-width="4"/>
+      <path class="chalk" d="M366 336 L556 336" stroke="#f7f1df" stroke-width="3.5" style="animation-delay: -1.2s;"/>
+      <path class="chalk" d="M366 360 L480 360" stroke="#f7f1df" stroke-width="3.5" style="animation-delay: -1.8s;"/>
+      <circle class="chalk" cx="620" cy="330" r="34" stroke="#ffcf2d" stroke-width="4" style="animation-delay: -2.4s;"/>
+      <circle class="chalk" cx="710" cy="330" r="34" stroke="#ff3d8b" stroke-width="4" style="animation-delay: -2.8s;"/>
+      <path class="chalk" d="M656 330 L672 330 M666 324 L674 330 L666 336" stroke="#f7f1df" stroke-width="3.5" style="animation-delay: -3.2s;"/>
+      <path class="chalk" d="M366 404 L748 404" stroke="#8fc7f0" stroke-width="3.5" style="animation-delay: -3.6s;"/>
+      <path class="chalk" d="M366 434 L620 434" stroke="#8fc7f0" stroke-width="3.5" style="animation-delay: -4s;"/>
+      <path class="chalk" d="M660 424 L700 448 M700 424 L660 448" stroke="#0aa85f" stroke-width="4" style="animation-delay: -4.4s;"/>
+    </g>
+    <g filter="url(#wob2)">
+      <rect x="352" y="500" width="46" height="9" rx="4" fill="#f7f1df"/>
+      <rect x="412" y="500" width="34" height="9" rx="4" fill="#ffcf2d"/>
+      <rect x="460" y="500" width="30" height="9" rx="4" fill="#ff3d8b"/>
+    </g>
+    </g>
+
+    <g id="obj-estante" class="obj" style="transform-origin: 1038px 380px;">
+      <g filter="url(#wob)">
+      <rect x="862" y="234" width="352" height="292" fill="#c8873f"/>
+      <rect x="874" y="246" width="328" height="268" fill="#e8d3a8"/>
+      <path d="M874 336 L1202 336 M874 426 L1202 426" stroke="#7a5a33" stroke-width="10"/>
+
+      <rect x="890" y="266" width="20" height="66" fill="#ff3d8b"/>
+      <rect x="914" y="256" width="26" height="76" fill="#1b4fd8"/>
+      <rect x="944" y="272" width="16" height="60" fill="#ffcf2d"/>
+      <rect x="964" y="262" width="24" height="70" fill="#0aa85f"/>
+      <rect x="992" y="278" width="18" height="54" fill="#ff6b2c"/>
+      <rect x="1014" y="258" width="22" height="74" fill="#17130f"/>
+      <g class="wig" style="--w: 0deg; transform-origin: 1130px 300px;">
+        <circle cx="1130" cy="298" r="30" fill="#8fc7f0"/>
+        <path d="M1130 268 L1130 328 M1100 298 L1160 298 M1112 278 Q 1130 298 1112 318 M1148 278 Q 1130 298 1148 318" stroke="#17130f" stroke-width="2.5" fill="none"/>
+        <path d="M1130 328 L1130 336 M1114 336 L1146 336" stroke="#17130f" stroke-width="4"/>
+      </g>
+
+      <rect x="890" y="356" width="24" height="66" fill="#0aa85f"/>
+      <rect x="918" y="366" width="18" height="56" fill="#ff3d8b"/>
+      <rect x="940" y="352" width="28" height="70" fill="#ffcf2d"/>
+      <rect x="972" y="362" width="20" height="60" fill="#17130f"/>
+      <rect x="996" y="356" width="24" height="66" fill="#1b4fd8"/>
+      <g>
+        <rect x="1104" y="412" width="80" height="14" fill="#ff6b2c"/>
+        <rect x="1110" y="398" width="72" height="14" fill="#8fc7f0"/>
+        <rect x="1100" y="384" width="86" height="14" fill="#ffcf2d"/>
+      </g>
+
+      <rect x="890" y="446" width="20" height="66" fill="#ff6b2c"/>
+      <rect x="914" y="456" width="26" height="56" fill="#17130f"/>
+      <rect x="944" y="442" width="18" height="70" fill="#8fc7f0"/>
+      <rect x="966" y="452" width="24" height="60" fill="#ff3d8b"/>
+      <g>
+        <path d="M1120 512 L1104 466 L1168 466 L1152 512 Z" fill="#c8873f"/>
+        <path d="M1136 466 C 1136 440, 1108 434, 1104 416 C 1128 420, 1136 432, 1136 444 C 1136 428, 1150 414, 1174 410 C 1170 436, 1136 442, 1136 466 Z" fill="#0aa85f"/>
+      </g>
+      </g>
+    </g>
+
+    <g id="obj-escritorio" class="obj" style="transform-origin: 584px 595px;">
+    <g filter="url(#wob)">
+      <rect x="382" y="566" width="404" height="22" fill="#d8a45a"/>
+      <rect x="382" y="566" width="404" height="22" fill="none" stroke="#17130f" stroke-width="4"/>
+      <path d="M402 588 L402 662 M766 588 L766 662" stroke="#17130f" stroke-width="6"/>
+      <path d="M410 620 L758 620" stroke="#17130f" stroke-width="4"/>
+    </g>
+    <g filter="url(#wob2)">
+      <path d="M436 528 L536 520 L544 566 L444 566 Z" fill="#f7f1df" stroke="#17130f" stroke-width="3.5"/>
+      <path d="M452 538 L522 533 M452 548 L508 544" stroke="#1b4fd8" stroke-width="2.5"/>
+      <path d="M556 534 L648 526 L654 566 L562 566 Z" fill="#f7f1df" stroke="#17130f" stroke-width="3.5"/>
+      <path d="M574 544 L634 539" stroke="#ff3d8b" stroke-width="2.5"/>
+
+    </g>
+    </g>
+
+    <g id="obj-caballete" class="obj" style="transform-origin: 1026px 654px;">
+      <g filter="url(#wob)">
+      <path d="M935 700 L906 800" stroke="#a8763f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M1117 700 L1146 800" stroke="#a8763f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M1026 706 L1052 792" stroke="#7a5a33" stroke-width="10" stroke-linecap="round"/>
+      <path d="M924 762 L1128 762" stroke="#a8763f" stroke-width="9" stroke-linecap="round"/>
+
+      <rect x="928" y="584" width="196" height="126" fill="#f7f1df"/>
+      <rect x="928" y="584" width="196" height="126" fill="none" stroke="#17130f" stroke-width="4"/>
+      <path d="M948 662 L978 624 L1006 650 L1036 608 L1066 638 L1100 604" stroke="#ff3d8b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1096" cy="622" r="9" fill="#ffcf2d" stroke="#17130f" stroke-width="3"/>
+
+      <rect x="916" y="710" width="220" height="14" fill="#c8873f"/>
+      <rect x="916" y="710" width="220" height="14" fill="none" stroke="#17130f" stroke-width="3.5"/>
+      <rect x="938" y="700" width="34" height="9" rx="4" fill="#1b4fd8"/>
+      <rect x="982" y="700" width="30" height="9" rx="4" fill="#0aa85f"/>
+      <rect x="1022" y="700" width="32" height="9" rx="4" fill="#ff6b2c"/>
+      </g>
+    </g>
+
+    </g>
+
+    <!-- The window, back and to the left of the lockers as asked. It lives
+         OUTSIDE the translate(160,0) wrapper, in the column the widening opened
+         up (0-216), so it genuinely sits beside the bank instead of on top of
+         it. Scaled 0.918 against the original art — bigger than the 0.786 it
+         had last time. Inner coordinates are untouched, which is what keeps
+         .rays (transform-origin 152px 318px) spinning on the sun. -->
+    <g transform="translate(-25.4, 33.4) scale(0.918)">
+      <g id="obj-patio" class="obj" style="transform-origin: 154px 334px;">
+      <g filter="url(#wob)">
+        <rect x="56" y="236" width="196" height="176" fill="#8fc7f0"/>
+        <rect x="56" y="236" width="196" height="176" fill="none" stroke="#17130f" stroke-width="4"/>
+        <path d="M154 236 L154 412 M56 324 L252 324" stroke="#17130f" stroke-width="4"/>
+        <circle cx="203" cy="279" r="25" fill="#ffcf2d"/>
+        <g class="rays" stroke="#ffcf2d" stroke-width="4" stroke-linecap="round">
+          <path d="M243.0 279.0 L234.0 279.0 M231.3 307.3 L224.9 300.9 M203.0 319.0 L203.0 310.0 M174.7 307.3 L181.1 300.9 M163.0 279.0 L172.0 279.0 M174.7 250.7 L181.1 257.1 M203.0 239.0 L203.0 248.0 M231.3 250.7 L224.9 257.1"/>
+        </g>
+      </g>
+      <g filter="url(#wob2)" opacity="0.9">
+        <path d="M46 420 L262 420 L252 432 L56 432 Z" fill="#ff6b2c"/>
+      </g>
+      </g>
+    </g>
+
+    <!-- Percheros with the backpacks, right of the shelf. Same idea: the extra
+         width is what makes room for it, so it hangs on real wall rather than
+         being wedged into a 66px gap. -->
+    <g id="obj-mochila" class="obj" style="transform-origin: 1485px 300px;">
+    <g id="rack" filter="url(#wob)">
+      <!-- a shelf over the hooks, the way a real perchero escolar has one -->
+      <rect x="1388" y="222" width="194" height="14" fill="#c8873f"/>
+      <rect x="1388" y="222" width="194" height="14" fill="none" stroke="#17130f" stroke-width="4"/>
+      <path d="M1400 236 L1404 252 M1570 236 L1566 252" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
+
+      <g class="wig" style="--w: 0deg; transform-origin: 1420px 222px;">
+        <circle cx="1420" cy="200" r="21" fill="#ff6b2c" stroke="#17130f" stroke-width="3.5"/>
+        <path d="M1399 200 L1441 200 M1420 179 L1420 221 M1405 185 Q 1420 200 1405 215 M1435 185 Q 1420 200 1435 215"
+              stroke="#17130f" stroke-width="2.5" fill="none"/>
+      </g>
+
+      <rect x="1454" y="182" width="56" height="40" rx="6" fill="#1b4fd8" stroke="#17130f" stroke-width="3.5"/>
+      <path d="M1454 198 L1510 198" stroke="#17130f" stroke-width="3"/>
+      <path d="M1470 182 Q 1482 168 1494 182" stroke="#17130f" stroke-width="3.5" fill="none"/>
+      <rect x="1474" y="202" width="16" height="12" rx="3" fill="#ffcf2d" stroke="#17130f" stroke-width="2.5"/>
+
+      <rect x="1522" y="204" width="52" height="18" rx="4" fill="#0aa85f" stroke="#17130f" stroke-width="3"/>
+      <rect x="1528" y="190" width="44" height="16" rx="4" fill="#ff3d8b" stroke="#17130f" stroke-width="3"/>
+
+      <rect x="1396" y="266" width="178" height="15" fill="#c8873f"/>
+      <rect x="1396" y="266" width="178" height="15" fill="none" stroke="#17130f" stroke-width="4"/>
+      <path d="M1406 281 L1406 294 M1564 281 L1564 294" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1432 281 L1432 300 Q 1432 311 1443 311" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M1538 281 L1538 300 Q 1538 311 1549 311" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+      <g class="wig" style="--w: -3deg; transform-origin: 1436px 300px;">
+        <path d="M1422 320 Q 1422 308 1436 308 Q 1450 308 1450 320" stroke="#17130f" stroke-width="4" fill="none"/>
+        <path d="M1406 338 Q 1406 322 1436 322 Q 1466 322 1466 338 L1468 408 Q 1468 420 1454 420 L1418 420 Q 1404 420 1404 408 Z"
+              fill="#ff3d8b" stroke="#17130f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M1405 360 Q 1436 372 1467 360" stroke="#17130f" stroke-width="3.5" fill="none"/>
+        <rect x="1424" y="378" width="24" height="21" rx="5" fill="#ffcf2d" stroke="#17130f" stroke-width="3"/>
+      </g>
+
+      <g class="wig" style="--w: 4deg; transform-origin: 1542px 300px;">
+        <path d="M1530 316 Q 1530 305 1542 305 Q 1554 305 1554 316" stroke="#17130f" stroke-width="4" fill="none"/>
+        <path d="M1516 332 Q 1516 318 1542 318 Q 1568 318 1568 332 L1570 392 Q 1570 403 1557 403 L1527 403 Q 1514 403 1514 392 Z"
+              fill="#0aa85f" stroke="#17130f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M1515 352 Q 1542 363 1569 352" stroke="#17130f" stroke-width="3.5" fill="none"/>
+        <rect x="1532" y="368" width="21" height="18" rx="4" fill="#8fc7f0" stroke="#17130f" stroke-width="3"/>
+      </g>
+    </g>
+    </g>
+
+    <g class="plane" id="plane" data-decor="plane">
+      <g class="flutter" filter="url(#wob2)">
+        <path d="M36 0 L-16 -18 L-4 0 L-16 18 Z" fill="#f7f1df" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M36 0 L-4 0" stroke="#17130f" stroke-width="2.5"/>
+      </g>
+    </g>
+
+  </svg>
+
+  <!-- Raised to y62 and kept on one line. Every signpost now lives in a band
+       BELOW this block (y186+) instead of beside it, which is what was putting
+       the subtitle underneath the pizarrón and lockers signs. -->
+  <div style="position: absolute; left: 220px; top: 62px; width: 700px; display: flex; flex-direction: column; gap: 4px;">
+    <span style="font-family: Caprasimo, cursive; font-size: 82px; line-height: 0.9; letter-spacing: -0.018em; color: #17130f; text-shadow: 5px 5px 0 #ffcf2d, 10px 10px 0 #ff3d8b; animation-delay: 0.08s;"><span class="ltr" style="--lr: 3.0deg; animation-delay: 0.30s;">T</span><span class="ltr" style="--lr: -3.5deg; animation-delay: 0.24s;">u</span><span style="display: inline-block; width: 0.26em;"></span><span class="ltr" style="--lr: -3.5deg; animation-delay: 0.14s;">n</span><span class="ltr" style="--lr: 3.0deg; animation-delay: 0.08s;">o</span><span class="ltr" style="--lr: -3.5deg; animation-delay: 0.14s;">m</span><span class="ltr" style="--lr: 3.0deg; animation-delay: 0.19s;">b</span><span class="ltr" style="--lr: -3.5deg; animation-delay: 0.24s;">r</span><span class="ltr" style="--lr: 3.0deg; animation-delay: 0.30s;">e</span></span>
+    <span class="pop" style="font-family: 'Shantell Sans', cursive; font-size: 22px; font-weight: 500; font-style: italic; color: #1b4fd8; padding-left: 4px; animation-delay: 0.22s;">doy clases y escribo código — pasá, la puerta está abierta</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 720px; top: 186px; animation-delay: 0.5s;">
+    <span style="display: inline-block; transform: rotate(-4deg); background: #ffcf2d; border: 3px solid #17130f; box-shadow: 4px 4px 0 #17130f; padding: 5px 13px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 17px;">el pizarrón · sobre mí</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 220px; top: 186px; animation-delay: 0.6s;">
+    <span style="display: inline-block; transform: rotate(3deg); background: #ff3d8b; color: #f7f1df; border: 3px solid #17130f; box-shadow: 4px 4px 0 #17130f; padding: 5px 13px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 17px;">casilleros · hobbies</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 1164px; top: 176px; animation-delay: 0.7s;">
+    <span style="display: inline-block; transform: rotate(-3deg); background: #0aa85f; color: #f7f1df; border: 3px solid #17130f; box-shadow: 4px 4px 0 #17130f; padding: 5px 13px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 17px;">el estante · mi stack</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 544px; top: 690px; animation-delay: 0.8s;">
+    <span style="display: inline-block; transform: rotate(-2deg); background: #1b4fd8; color: #f7f1df; border: 3px solid #17130f; box-shadow: 4px 4px 0 #17130f; padding: 5px 13px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 17px;">el escritorio · proyectos</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 1076px; top: 536px; animation-delay: 0.85s;">
+    <span style="display: inline-block; transform: rotate(2deg); background: #ff6b2c; color: #f7f1df; border: 3px solid #17130f; box-shadow: 4px 4px 0 #17130f; padding: 5px 13px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 17px;">el caballete · dibujá</span>
+  </div>
+
+  <!-- Right of the easel, tucked into the corner. The band x1130-1270 / y590-700
+       is the one pocket of empty wall down here: the easel board stops at 1124
+       and its legs only splay out below y700, so nothing collides. Stacked
+       (arrow over text) because a 316px-wide horizontal strip does not fit in a
+       140px gap — that is what put it on top of the easel before. -->
+  <div class="pop" style="position: absolute; left: 1408px; top: 588px; width: 164px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; animation-delay: 0.95s;">
+    <svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="#17130f" stroke-width="3" stroke-linecap="round">
+      <path d="M42 6 C 30 2, 12 6, 4 20"/><path d="M14 20 L4 21 L6 11"/>
+    </svg>
+    <span style="font-family: 'Shantell Sans', cursive; font-weight: 600; font-size: 15px; line-height: 1.3; color: #17130f;">tocá cualquier cosa del aula</span>
+  </div>
+
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.055) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainV3"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainV3)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

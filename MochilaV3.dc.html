@@ -1,0 +1,390 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes popIn   { 0%   { opacity: 0; transform: translateY(22px) scale(0.94); }
+                         100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes bagIn   { 0%   { opacity: 0; transform: translateY(38px) rotate(-2deg); }
+                         100% { opacity: 1; transform: translateY(0) rotate(0deg); } }
+    @keyframes itemIn  { 0%   { opacity: 0; transform: translateY(-34px) rotate(var(--r, 0deg)) scale(0.88); }
+                         100% { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)) scale(1); } }
+    @keyframes wiggle  { 0%, 100% { transform: rotate(var(--w, -4deg)); }
+                         50%      { transform: rotate(calc(var(--w, -4deg) + 6deg)); } }
+    /* the shut bag breathes a little so it reads as touchable */
+    @keyframes nudge   { 0%, 78%, 100% { transform: translateY(0) rotate(0deg); }
+                         86%            { transform: translateY(-7px) rotate(-1.2deg); }
+                         93%            { transform: translateY(-2px) rotate(0.6deg); } }
+    @keyframes arrowGo { 0%, 100% { transform: translateX(0); }
+                         50%      { transform: translateX(-12px); } }
+
+    .pop   { opacity: 0; animation: popIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .bag   { opacity: 0; animation: bagIn 0.9s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .wig   { animation: wiggle 3.6s ease-in-out infinite; }
+
+    /* The entrance animation writes `transform` with fill-forwards, so it would
+       beat any transition set on the same element. Hover and the open/shut
+       toggle each get their own layer underneath it. */
+    .lift  { transform-box: view-box; transform-origin: 300px 730px;
+             animation: nudge 6s ease-in-out 1.6s infinite;
+             transition: transform 320ms cubic-bezier(0.34, 1.5, 0.6, 1); }
+    .stage:has(.bagbtn:hover) .lift,
+    .stage:has(.bagbtn:focus-visible) .lift {
+             animation: none; transform: translateY(-9px) scale(1.015); }
+    .stage.open .lift { animation: none; }
+
+    /* A zipped backpack has no lid. What opens is the front of the main
+       compartment: it drops away while the shell stays put, so you end up
+       looking into the bag over the top of it.
+
+       It travels as a plain translate, clipped to the shell. Flattening it
+       against its own bottom edge would be the truer projection of a panel
+       tipping forward, but a non-uniform scale halves the stroke on every
+       horizontal edge, and non-scaling-stroke is no fix — it pins the outline
+       to screen pixels, so at the 0.34 the scene renders at, this one shape
+       would carry a line three times heavier than everything around it. */
+    .front { transform-box: view-box; transform: translateY(0);
+             transition: transform 700ms cubic-bezier(0.34, 1.3, 0.5, 1) 260ms; }
+    .stage.open .front { transform: translateY(150px); transition-delay: 460ms; }
+
+    /* The slider runs the zipper open before anything else moves, so the bag
+       comes apart for a reason instead of just falling open. offset-path puts
+       it on the same curve the teeth are stroked along; offset-rotate stays at
+       0 because a real pull hangs straight down however the track bends.
+
+       The delays are asymmetric on purpose. Opening: zip, then the panel, then
+       what is inside. Closing runs the other way round - contents drop, panel
+       comes back up, and only then does the zipper close over it. */
+    .zpull { offset-path: path("M186 398 Q186 358 228 352 Q300 370 372 352 Q414 358 414 398"); offset-rotate: 0deg; offset-distance: 0%;
+             transform-box: view-box; transform-origin: 0 0;
+             transition: offset-distance 560ms cubic-bezier(0.45, 0, 0.2, 1) 700ms; }
+    .stage.open .zpull { offset-distance: 100%; transition-delay: 0ms; }
+
+    /* What is inside rides up out of the bag. It is clipped to the mouth, so
+       shut it is simply parked below the rim rather than hidden by hand. */
+    .stuff { transform: translateY(330px);
+             transition: transform 700ms cubic-bezier(0.3, 1.32, 0.55, 1) 0ms; }
+    .stage.open .stuff { transform: translateY(0);
+             transition-delay: calc(var(--d, 0.1s) + 0.62s); }
+
+    .bagbtn { position: absolute; appearance: none; background: none; border: 0; padding: 0;
+              cursor: pointer; z-index: 3; }
+    .bagbtn:focus-visible { outline: none; }
+
+    /* Every item is a real button: the reveal animation lives on the button,
+       the hover lift on the inner card. Sharing one element would let the
+       fill-forwards reveal keep writing `transform` and the hover would never
+       move. */
+    .item  { opacity: 0; visibility: hidden; appearance: none; background: none; border: 0;
+             padding: 0; display: block; cursor: pointer; position: absolute; text-align: left; }
+    .stage.open .item { visibility: visible;
+             animation: itemIn 0.72s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) both; }
+    .item:focus-visible { outline: none; }
+    .card  { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
+             width: 100%; height: 100%; padding: 14px 14px 12px;
+             background: #f7f1df; border: 3px solid #17130f; box-shadow: 5px 6px 0 #17130f;
+             transform: rotate(var(--r, 0deg));
+             transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease; }
+    .item:hover .card, .item:focus-visible .card {
+             transform: rotate(calc(var(--r, 0deg) * 0.3)) translateY(-9px) scale(1.035);
+             box-shadow: 11px 13px 0 #17130f; }
+    .item:active .card { transform: rotate(var(--r, 0deg)) translateY(-2px); box-shadow: 3px 3px 0 #17130f; }
+
+    /* the invitation and the contents trade places */
+    .closed-only { transition: opacity 220ms ease, transform 220ms ease; }
+    .stage.open .closed-only { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+    .open-only  { opacity: 0; transition: opacity 300ms ease 0.5s; }
+    .stage.open .open-only { opacity: 1; }
+    .arrowgo { animation: arrowGo 1.8s ease-in-out infinite; }
+
+    .ttl   { font-family: Caprasimo, cursive; font-size: 21px; line-height: 1.02; }
+    .sub   { font-family: 'Shantell Sans', cursive; font-size: 13.5px; line-height: 1.4; }
+    .tape  { position: absolute; left: 50%; top: -13px; margin-left: -31px; width: 62px; height: 22px;
+             background: rgba(255,207,45,0.8); border-left: 2px dashed rgba(23,19,15,0.25);
+             border-right: 2px dashed rgba(23,19,15,0.25); transform: rotate(-5deg); }
+  </style>
+</helmet>
+<div class="stage" data-bagstage style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <filter id="wobM" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="53" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <clipPath id="mouthM"><rect x="166" y="110" width="276" height="492"/></clipPath>
+      <clipPath id="shellM">
+        <path d="M172 372 C166 470, 162 620, 164 674 Q164 728 218 730 L382 730 Q436 728 436 674
+                 C438 620, 434 470, 428 372 Q428 322 380 316 L220 316 Q172 322 172 372 Z"/>
+      </clipPath>
+    </defs>
+
+    <g data-decor="floor">
+      <rect x="0" y="700" width="1280" height="100" fill="#e6dcc2"/>
+      <g stroke="#17130f" stroke-width="3" opacity="0.4" filter="url(#wobM)">
+        <path d="M0 700 L1280 700"/>
+        <path d="M220 700 L176 800 M560 700 L544 800 M880 700 L906 800 M1180 700 L1230 800"/>
+      </g>
+    </g>
+
+    <g class="bag" filter="url(#wobM)">
+     <g class="lift">
+
+      <ellipse cx="300" cy="730" rx="150" ry="18" fill="#a8763f" opacity="0.35"/>
+
+      <!-- Shoulder straps. They belong on the back, so they are drawn under
+           the body and all you ever see of them is the pair of padded loops
+           rising over the top rim. -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M212 372 C188 300, 218 262, 254 278" stroke="#17130f" stroke-width="34"/>
+        <path d="M388 372 C412 300, 382 262, 346 278" stroke="#17130f" stroke-width="34"/>
+        <path d="M212 372 C188 300, 218 262, 254 278" stroke="#c9346a" stroke-width="24"/>
+        <path d="M388 372 C412 300, 382 262, 346 278" stroke="#c9346a" stroke-width="24"/>
+        <path d="M196 302 L214 308 M228 274 L242 285" stroke="#17130f" stroke-width="3.5" opacity="0.5"/>
+        <path d="M404 302 L386 308 M372 274 L358 285" stroke="#17130f" stroke-width="3.5" opacity="0.5"/>
+      </g>
+
+      <!-- the shell: back, sides and bottom. This part never moves. -->
+      <path d="M172 372 C166 470, 162 620, 164 674 Q164 728 218 730 L382 730 Q436 728 436 674
+               C438 620, 434 470, 428 372 Q428 322 380 316 L220 316 Q172 322 172 372 Z"
+            fill="#d33a76" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- grab handle, stitched across the top of the shell -->
+      <path d="M272 320 Q272 288 300 288 Q328 288 328 320"
+            stroke="#17130f" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M272 320 Q272 288 300 288 Q328 288 328 320"
+            stroke="#c98f4e" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+      <!-- inside of the main compartment -->
+      <path d="M184 378 Q184 340 224 334 L376 334 Q416 340 416 378 L418 612 L182 612 Z" fill="#2b1d12"/>
+
+      <!-- The other half of the zipper, on the rim. Shut, the panel covers it
+           and you read the panel's half as the whole closed zipper; open, this
+           is what the slider left behind. Drawn before the contents so they
+           come up in front of it. -->
+      <g>
+        <path d="M182 372 Q182 340 226 334 Q300 352 374 334 Q418 340 418 372" stroke="#e8dcc0" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M182 372 Q182 340 226 334 Q300 352 374 334 Q418 340 418 372" stroke="#17130f" stroke-width="12" fill="none" stroke-dasharray="3.5 6"/>
+      </g>
+
+      <!-- what is in there, poking out over the rim -->
+      <g clip-path="url(#mouthM)">
+        <g class="stuff" style="--d: 0.1s">
+          <path d="M256 566 L250 258 L338 252 L344 566 Z"
+                fill="#0aa85f" stroke="#17130f" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M251 296 L339 290" stroke="#17130f" stroke-width="4" opacity="0.4"/>
+          <path d="M282 252 L284 274 L308 273 L306 251" fill="#f7f1df" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <g class="stuff" style="--d: 0.16s">
+          <path d="M348 566 L356 242 L386 244 L378 566 Z"
+                fill="#ffcf2d" stroke="#17130f" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M356 266 L370 267 M355 288 L376 289 M354 310 L368 311 M353 332 L374 333"
+                stroke="#17130f" stroke-width="3" opacity="0.65" stroke-linecap="round"/>
+        </g>
+        <g class="stuff" style="--d: 0.22s">
+          <path d="M336 566 L356 284 L424 296 L404 566 Z"
+                fill="#fffdf5" stroke="#17130f" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M354 312 L418 322 M351 336 L415 346 M348 360 L400 368"
+                stroke="#17130f" stroke-width="3.5" opacity="0.45" stroke-linecap="round"/>
+        </g>
+        <g class="stuff" style="--d: 0.28s">
+          <path d="M200 566 L196 300 L272 288 L276 566 Z"
+                fill="#fffdf5" stroke="#17130f" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M204 330 L268 320 M205 356 L269 346 M206 382 L258 374"
+                stroke="#17130f" stroke-width="3.5" opacity="0.45" stroke-linecap="round"/>
+          <path d="M198 306 L210 296 M202 330 L214 320 M206 354 L218 344 M210 378 L222 368"
+                stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- The front of the main compartment. This is the piece that opens;
+           the clip is what lets it simply drop out of sight into the shell. -->
+      <g clip-path="url(#shellM)">
+        <g class="front">
+          <path d="M176 380 Q176 338 226 332 Q300 350 374 332 Q424 338 424 380
+                   L426 592 Q300 614 174 592 Z"
+                fill="#ff3d8b" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M186 398 Q186 358 228 352 Q300 370 372 352 Q414 358 414 398" stroke="#f7f1df" stroke-width="13" fill="none"
+                stroke-linecap="round" opacity="0.9"/>
+          <path d="M186 398 Q186 358 228 352 Q300 370 372 352 Q414 358 414 398" stroke="#17130f" stroke-width="13" fill="none" stroke-dasharray="3.5 6"/>
+          <path d="M186 398 Q186 358 228 352 Q300 370 372 352 Q414 358 414 398" stroke="#17130f" stroke-width="3" fill="none"/>
+          <g class="zpull">
+            <rect x="-9" y="-11" width="18" height="23" rx="4"
+                  fill="#f7f1df" stroke="#17130f" stroke-width="4"/>
+            <path d="M0 12 L0 24" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-7 24 L7 24 L5 48 L-5 48 Z"
+                  fill="#f7f1df" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- front zip pocket, on the outside, unaffected by the opening -->
+      <path d="M196 624 Q300 646 404 624 L408 702 Q300 722 192 702 Z"
+            fill="#ff3d8b" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M200 628 Q300 650 400 628" stroke="#17130f" stroke-width="6" fill="none"/>
+      <path d="M216 634 L214 643 M240 640 L239 649 M264 645 L263 654 M288 648 L288 657
+               M312 648 L313 657 M336 645 L338 654 M360 640 L362 649 M384 634 L387 643"
+            stroke="#17130f" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+      <path d="M394 632 L410 630 L412 650 L396 652 Z"
+            fill="#f7f1df" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- keyring off the pocket pull -->
+      <g class="wig" style="--w: -6deg; transform-origin: 404px 650px;">
+        <path d="M404 650 L404 672" stroke="#17130f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="404" cy="686" r="15" fill="#0aa85f" stroke="#17130f" stroke-width="4"/>
+        <path d="M397 686 L411 686 M404 679 L404 693" stroke="#f7f1df" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+     </g>
+    </g>
+  </svg>
+
+  <button class="bagbtn" data-bag aria-expanded="false" aria-label="abrir la mochila"
+          style="left: 158px; top: 256px; width: 292px; height: 490px;"></button>
+
+  <div class="pop" style="position: absolute; left: 60px; top: 40px; display: flex; flex-direction: column; gap: 2px; animation-delay: 0.05s;">
+    <span style="font-family: Caprasimo, cursive; font-size: 52px; line-height: 0.94; text-shadow: 4px 4px 0 #ff6b2c;">Mi mochila</span>
+    <span style="font-family: 'Shantell Sans', cursive; font-size: 19px; font-weight: 500; font-style: italic; color: #1b4fd8; padding-top: 6px;">lo que llevo siempre — y por qué</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 60px; top: 52px; animation-delay: 0.1s;">
+    <span style="display: inline-block; transform: rotate(4deg); background: #ff3d8b; color: #f7f1df; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">clase 07 · la mochila</span>
+  </div>
+
+  <!-- shown while the bag is shut -->
+  <div class="pop" style="position: absolute; left: 540px; top: 300px; width: 660px; animation-delay: 0.7s;">
+    <div class="closed-only" style="display: flex; align-items: center; gap: 24px;">
+      <svg class="arrowgo" viewBox="0 0 140 90" width="140" height="90" fill="none" style="flex: none;">
+        <path d="M132 30 C92 8, 40 22, 16 52" stroke="#17130f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M16 52 L44 46 M16 52 L28 76" stroke="#17130f" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div style="font-family: Caprasimo, cursive; font-size: 42px; line-height: 1.02;">Tocá la mochila</div>
+        <div style="font-family: 'Shantell Sans', cursive; font-size: 20px; font-weight: 500; font-style: italic; color: #1b4fd8; padding-top: 8px;">se abre y te muestro lo que llevo adentro</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="item" data-thing="t1" style="--r: -2.5deg; left: 540px; top: 178px; width: 220px; height: 172px; animation-delay: 0.92s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <rect x="10" y="8" width="120" height="58" rx="5" fill="#1b4fd8" stroke="#17130f" stroke-width="4"/>
+        <path d="M34 8 L34 66" stroke="#17130f" stroke-width="4"/>
+        <path d="M52 26 L112 26 M52 42 L96 42" stroke="#f7f1df" stroke-width="4" stroke-linecap="round"/>
+        <rect x="140" y="18" width="14" height="48" rx="6" fill="#ff6b2c" stroke="#17130f" stroke-width="3.5"/>
+        <path d="M140 18 L154 18 L147 4 Z" fill="#ffcf2d" stroke="#17130f" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+      <span class="ttl">Cosa uno</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <button class="item" data-thing="t2" style="--r: 3deg; left: 786px; top: 178px; width: 216px; height: 172px; animation-delay: 0.99s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <path d="M28 56 L28 38 A 42 42 0 0 1 112 38 L112 56" stroke="#17130f" stroke-width="5" fill="none"/>
+        <rect x="14" y="46" width="28" height="42" rx="10" fill="#0aa85f" stroke="#17130f" stroke-width="4"/>
+        <rect x="98" y="46" width="28" height="42" rx="10" fill="#0aa85f" stroke="#17130f" stroke-width="4"/>
+        <path d="M148 22 L148 60" stroke="#ff3d8b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M162 12 L162 70" stroke="#ffcf2d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M176 28 L176 54" stroke="#8fc7f0" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="ttl">Cosa dos</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <button class="item" data-thing="t3" style="--r: -3deg; left: 1028px; top: 178px; width: 192px; height: 172px; animation-delay: 1.06s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <path d="M62 66 L62 22 Q62 8 95 8 Q128 8 128 22 L128 66 Q95 76 62 66 Z"
+              fill="#0aa85f" stroke="#17130f" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M62 30 Q95 40 128 30" stroke="#17130f" stroke-width="4" fill="none"/>
+        <path d="M128 34 Q158 30 158 48 Q158 62 132 58" stroke="#17130f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M78 20 L78 12 M95 18 L95 8 M112 20 L112 12" stroke="#ffcf2d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="ttl">Cosa tres</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <button class="item" data-thing="t4" style="--r: 2deg; left: 540px; top: 386px; width: 220px; height: 172px; animation-delay: 1.13s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <rect x="20" y="10" width="66" height="56" rx="4" fill="#ffcf2d" stroke="#17130f" stroke-width="4"/>
+        <rect x="30" y="4" width="66" height="56" rx="4" fill="#ff6b2c" stroke="#17130f" stroke-width="4"/>
+        <path d="M44 20 L84 20 M44 34 L76 34" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="118" y="16" width="52" height="44" rx="6" fill="#8fc7f0" stroke="#17130f" stroke-width="4"/>
+        <path d="M132 30 L156 30 M132 44 L148 44" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="ttl">Cosa cuatro</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <button class="item" data-thing="t5" style="--r: -2deg; left: 786px; top: 386px; width: 216px; height: 172px; animation-delay: 1.20s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <circle cx="52" cy="38" r="26" fill="none" stroke="#17130f" stroke-width="5"/>
+        <circle cx="52" cy="38" r="9" fill="#ff3d8b" stroke="#17130f" stroke-width="3.5"/>
+        <path d="M78 38 L146 38" stroke="#17130f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M126 38 L126 56 M146 38 L146 60" stroke="#17130f" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span class="ttl">Cosa cinco</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <button class="item" data-thing="t6" style="--r: 3.5deg; left: 1028px; top: 386px; width: 192px; height: 172px; animation-delay: 1.27s;">
+    <span class="card">
+      <span class="tape"></span>
+      <svg viewBox="0 0 190 74" width="100%" height="70" fill="none">
+        <rect x="24" y="14" width="76" height="48" rx="8" fill="#7b4fd8" stroke="#17130f" stroke-width="4"/>
+        <path d="M100 30 L134 30 Q148 30 148 44 L148 62" stroke="#17130f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="140" y="60" width="18" height="12" rx="3" fill="#ffcf2d" stroke="#17130f" stroke-width="3"/>
+        <path d="M40 30 L84 30 M40 44 L68 44" stroke="#f7f1df" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="ttl">Cosa seis</span>
+      <span class="sub">una línea de por qué la llevás</span>
+    </span>
+  </button>
+
+  <div class="open-only" style="position: absolute; left: 540px; bottom: 96px; width: 680px;">
+    <span style="display: block; font-family: 'Shantell Sans', cursive; font-size: 17px; font-weight: 500; line-height: 1.5;">Cambiá estas seis por lo que llevás de verdad <span style="display: inline-block; width: 110px; border-bottom: 3px dashed #ff3d8b; vertical-align: -3px;"></span> hasta lo que no tiene nada que ver con programar.</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 60px; bottom: 34px; animation-delay: 1.05s;">
+    <span data-backchip style="--rot: -3deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">← volver al aula</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.055) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.15; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainM"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainM)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

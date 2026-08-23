@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.bak
+
+# Build output. It is rebuilt from contenido.json on every deploy, so keeping a
+# copy in the repo only creates a second version of the truth.
+aula-prototipo.html
+
+# earlier one-file export, superseded by the build
+portafolio-aula.html
+
+# build output, regenerated on every deploy
+index.html

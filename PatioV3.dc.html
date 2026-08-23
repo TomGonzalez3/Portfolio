@@ -1,0 +1,326 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #1b4fd8; } a:hover { color: #ff3d8b; }
+
+    @keyframes popIn    { 0%   { opacity: 0; transform: translateY(22px) scale(0.94); }
+                          100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes paneIn   { 0%   { opacity: 0; transform: scale(1.05); }
+                          100% { opacity: 1; transform: scale(1); } }
+
+    /* A swing seen head-on travels TOWARDS you and away, not sideways. Depth is
+       read as scale: far is small and high, the bottom of the arc is normal
+       size, near is big and low. Pivoting at the top bar means the ropes
+       foreshorten with the rider instead of sliding across the frame. */
+    @keyframes swingDepth { 0%, 100% { transform: scale(0.85) translateY(-8px); }
+                            25%      { transform: scale(1)    translateY(0); }
+                            50%      { transform: scale(1.17) translateY(-5px); }
+                            75%      { transform: scale(1)    translateY(0); } }
+
+    /* the whole round trip, always on screen: slide down, land, walk back to
+       the ladder, climb it, sit down again */
+    @keyframes slideLap { 0%,  6%  { transform: translate(0, 0); }
+                          28%, 38% { transform: translate(180px, 218px); }
+                          56%      { transform: translate(-30px, 218px); }
+                          78%, 88% { transform: translate(-30px, 0); }
+                          100%     { transform: translate(0, 0); } }
+    /* second layer of life on the same child — a bob and a lean, so they are
+       not one rigid sprite being dragged around a path */
+    @keyframes lapBob   { 0%      { transform: translateY(0) rotate(0deg); }
+                          22%     { transform: translateY(4px) rotate(9deg); }
+                          38%     { transform: translateY(0) rotate(0deg); }
+                          46%     { transform: translateY(-9px) rotate(-3deg); }
+                          56%     { transform: translateY(0) rotate(2deg); }
+                          66%     { transform: translateY(-7px) rotate(-2deg); }
+                          78%     { transform: translateY(0) rotate(0deg); }
+                          100%    { transform: translateY(0) rotate(0deg); } }
+
+    @keyframes jumpUp   { 0%, 100% { transform: translateY(0) rotate(-2deg); }
+                          45%      { transform: translateY(-30px) rotate(3deg); } }
+    /* a ball bounces on the ground: fast down, slow at the top */
+    @keyframes ballBounce { 0%   { transform: translateY(0);
+                                   animation-timing-function: cubic-bezier(0.15, 0.75, 0.4, 1); }
+                            50%  { transform: translateY(-132px);
+                                   animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.25); }
+                            100% { transform: translateY(0); } }
+    @keyframes ballRoll { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes drift    { 0%   { transform: translateX(-260px); }
+                          100% { transform: translateX(1520px); } }
+    @keyframes handWave { 0%, 100% { transform: rotate(-30deg); }
+                          50%      { transform: rotate(22deg); } }
+    @keyframes leafSway { 0%, 100% { transform: rotate(-2.5deg); }
+                          50%      { transform: rotate(2.5deg); } }
+
+    .pop     { opacity: 0; animation: popIn 0.85s linear(0, 0.0033, 0.0323, 0.0891 9.09%, 0.294, 0.5644 21.21%, 0.6801, 0.7817, 0.8646, 0.9282, 0.9738, 1.0034 42.42%, 1.0209, 1.0284 48.48%, 1.0292 54.55%, 1.0166, 1.0067, 1.0006, 0.9979, 0.9982 78.79%, 1.0002, 1.0012, 1) forwards; }
+    .pane    { opacity: 0; animation: paneIn 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.1s forwards; }
+    .rocker  { animation: swingDepth 3.6s ease-in-out infinite; }
+    .lap     { animation: slideLap 9s ease-in-out infinite; }
+    .lapbob  { animation: lapBob 9s ease-in-out infinite;
+               transform-box: fill-box; transform-origin: 50% 100%; }
+    .jumper  { animation: jumpUp 1.6s cubic-bezier(0.33, 0, 0.35, 1) infinite;
+               transform-box: fill-box; transform-origin: 50% 100%; }
+    .bouncer { animation: ballBounce 1.5s infinite; }
+    .bouncer g { animation: ballRoll 2.4s linear infinite;
+                 transform-box: fill-box; transform-origin: 50% 50%; }
+    .puff    { animation: drift 52s linear infinite; }
+    /* the pivot is the SHOULDER, given as a fraction of this group's own box.
+       The default 50% 100% is the bottom-centre of the arm, which is nowhere
+       near the joint — that is what tore the arm off the body. */
+    /* fill-box measures the GEOMETRY box — getBBox() excludes stroke width —
+       so for this arm the shoulder lands exactly on the bottom-left corner.
+       Guessing at the stroked box put the pivot 7px off and the joint drifted. */
+    .hand    { animation: handWave 700ms ease-in-out infinite;
+               transform-box: fill-box; transform-origin: 0% 100%; }
+    .leaves  { animation: leafSway 5.6s ease-in-out infinite;
+               transform-box: fill-box; transform-origin: 50% 100%; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #f7f1df; color: #17130f; font-family: 'Familjen Grotesk', system-ui, sans-serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <!-- Wax, not paint. A flat fill reads as a coloured square no matter how
+           ragged you make its outline, because real crayon never covers evenly:
+           the stick skips over the tooth of the paper and leaves streaks of
+           white through the middle. So the noise is stretched along one axis to
+           make strokes, then punched OUT of the fill, and only then is the whole
+           thing displaced to rough up the edge. -->
+      <filter id="wax" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85 0.05" numOctaves="4" seed="7" result="grain"/>
+        <feColorMatrix in="grain" type="luminanceToAlpha" result="grainA"/>
+        <feComponentTransfer in="grainA" result="holes">
+          <feFuncA type="linear" slope="2.1" intercept="-0.78"/>
+        </feComponentTransfer>
+        <feComposite in="SourceGraphic" in2="holes" operator="out" result="waxy"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="warp"/>
+        <feDisplacementMap in="waxy" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- same idea, gentler, for limbs and thin strokes that a heavy erode
+           would break into dashes -->
+      <filter id="waxLite" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8 0.06" numOctaves="4" seed="23" result="grain"/>
+        <feColorMatrix in="grain" type="luminanceToAlpha" result="grainA"/>
+        <feComponentTransfer in="grainA" result="holes">
+          <feFuncA type="linear" slope="1.7" intercept="-0.72"/>
+        </feComponentTransfer>
+        <feComposite in="SourceGraphic" in2="holes" operator="out" result="waxy"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="31" result="warp"/>
+        <feDisplacementMap in="waxy" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <clipPath id="paneClip"><rect x="72" y="150" width="1136" height="536"/></clipPath>
+    </defs>
+
+    <g class="pane">
+      <g clip-path="url(#paneClip)">
+        <rect x="72" y="150" width="1136" height="536" fill="#fffdf5"/>
+
+        <!-- sky: loose passes that never quite meet, the way a kid fills a strip -->
+        <g stroke="#8fc7f0" stroke-width="17" stroke-linecap="round" opacity="0.55" filter="url(#wax)">
+          <path d="M92 184 L1178 178 M100 212 L1170 206 M92 240 L980 232 M104 268 L742 260"/>
+        </g>
+
+        <g filter="url(#wax)">
+          <circle cx="228" cy="252" r="52" fill="#ffd93b"/>
+          <g stroke="#ffd93b" stroke-width="14" stroke-linecap="round">
+            <path d="M228 178 L228 136 M228 326 L228 370 M154 252 L108 252 M302 252 L350 252
+                     M176 200 L144 166 M280 200 L316 164 M176 304 L142 340 M280 304 L314 336"/>
+          </g>
+        </g>
+
+        <g class="puff" filter="url(#waxLite)">
+          <path d="M150 320 Q 164 296 190 304 Q 204 282 232 292 Q 262 288 264 316 Q 290 322 278 342 L140 342 Q 128 328 150 320 Z"
+                fill="#fffdf5" stroke="#8fc7f0" stroke-width="8" stroke-linejoin="round"/>
+        </g>
+
+        <!-- grass -->
+        <g filter="url(#wax)">
+          <path d="M60 622 Q 300 606 540 620 Q 800 634 1040 616 Q 1160 608 1220 618 L1220 700 L60 700 Z" fill="#6fbf3a"/>
+          <g stroke="#3f8f22" stroke-width="8" stroke-linecap="round" opacity="0.8">
+            <path d="M110 640 L92 664 M180 634 L198 660 M270 640 L250 666 M360 638 L378 662
+                     M450 642 L430 668 M540 640 L558 664 M630 644 L610 670 M720 642 L738 666
+                     M810 638 L790 662 M900 640 L918 666 M990 636 L970 660 M1080 638 L1098 662
+                     M1160 640 L1140 664"/>
+          </g>
+        </g>
+
+        <!-- tree -->
+        <g filter="url(#wax)">
+          <path d="M1096 634 L1096 486" stroke="#8a5a2b" stroke-width="28" stroke-linecap="round"/>
+          <g class="leaves">
+            <circle cx="1096" cy="432" r="70" fill="#4fae2a"/>
+            <circle cx="1038" cy="470" r="42" fill="#3f8f22"/>
+            <circle cx="1152" cy="472" r="38" fill="#3f8f22"/>
+          </g>
+        </g>
+
+        <!-- swing -->
+        <g filter="url(#waxLite)">
+          <path d="M212 630 L268 396 M420 630 L364 396" stroke="#8a5a2b" stroke-width="18" stroke-linecap="round"/>
+          <path d="M250 396 L382 396" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/>
+          <g class="rocker" style="transform-origin: 316px 396px;">
+            <path d="M292 400 L292 512 M340 400 L340 512" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
+            <rect x="278" y="510" width="76" height="15" rx="7" fill="#ff6b2c"/>
+            <g transform="translate(316, 510)">
+              <path d="M-18 -6 L-18 34" stroke="#1b4fd8" stroke-width="20" stroke-linecap="round"/>
+              <path d="M18 -6 L18 34" stroke="#1b4fd8" stroke-width="20" stroke-linecap="round"/>
+              <ellipse cx="-20" cy="40" rx="18" ry="10" fill="#7a4a24"/>
+              <ellipse cx="20" cy="40" rx="18" ry="10" fill="#7a4a24"/>
+              <path d="M-32 -66 Q -32 -78 -18 -78 L18 -78 Q 32 -78 32 -66 L32 -14 Q 32 -4 18 -4 L-18 -4 Q -32 -4 -32 -14 Z" fill="#e0457b"/>
+              <path d="M-28 -60 L-54 -30" stroke="#e0457b" stroke-width="17" stroke-linecap="round"/>
+              <path d="M28 -60 L54 -30" stroke="#e0457b" stroke-width="17" stroke-linecap="round"/>
+              <circle cx="-28" cy="-60" r="9" fill="#e0457b"/>
+              <circle cx="28" cy="-60" r="9" fill="#e0457b"/>
+              <circle cx="-57" cy="-27" r="9" fill="#f5cba0"/>
+              <circle cx="57" cy="-27" r="9" fill="#f5cba0"/>
+              <circle cx="0" cy="-108" r="28" fill="#f5cba0"/>
+              <path d="M-28 -116 Q -26 -142 0 -142 Q 26 -142 28 -116 Q 16 -128 0 -126 Q -16 -128 -28 -116 Z" fill="#2b2118"/>
+              <circle cx="-10" cy="-112" r="4.5" fill="#17130f"/>
+              <circle cx="10" cy="-112" r="4.5" fill="#17130f"/>
+              <path d="M-11 -98 Q 0 -89 11 -98" stroke="#e0457b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- slide: the slope runs all the way down to the grass -->
+        <g filter="url(#waxLite)">
+          <path d="M636 630 L636 400 M708 630 L708 400" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/>
+          <g stroke="#8a5a2b" stroke-width="9" stroke-linecap="round">
+            <path d="M636 440 L708 440 M636 484 L708 484 M636 528 L708 528 M636 572 L708 572"/>
+          </g>
+          <path d="M700 392 L862 592 Q 872 606 892 610" stroke="#1b4fd8" stroke-width="21"
+                stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M658 386 L718 386" stroke="#8a5a2b" stroke-width="15" stroke-linecap="round"/>
+        </g>
+
+        <g class="lap" filter="url(#waxLite)">
+          <g class="lapbob">
+            <g transform="translate(688, 386)">
+              <path d="M-16 -6 L-16 32" stroke="#ff6b2c" stroke-width="20" stroke-linecap="round"/>
+              <path d="M16 -6 L16 32" stroke="#ff6b2c" stroke-width="20" stroke-linecap="round"/>
+              <ellipse cx="-18" cy="38" rx="17" ry="9" fill="#7a4a24"/>
+              <ellipse cx="18" cy="38" rx="17" ry="9" fill="#7a4a24"/>
+              <path d="M-30 -64 Q -30 -76 -17 -76 L17 -76 Q 30 -76 30 -64 L30 -14 Q 30 -4 17 -4 L-17 -4 Q -30 -4 -30 -14 Z" fill="#4fae2a"/>
+              <path d="M-26 -58 L-50 -96" stroke="#4fae2a" stroke-width="16" stroke-linecap="round"/>
+              <path d="M26 -58 L50 -96" stroke="#4fae2a" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="-26" cy="-58" r="9" fill="#4fae2a"/>
+              <circle cx="26" cy="-58" r="9" fill="#4fae2a"/>
+              <circle cx="-53" cy="-100" r="9" fill="#f5cba0"/>
+              <circle cx="53" cy="-100" r="9" fill="#f5cba0"/>
+              <circle cx="0" cy="-104" r="27" fill="#f5cba0"/>
+              <path d="M-27 -112 Q -25 -137 0 -137 Q 25 -137 27 -112 Q 15 -124 0 -122 Q -15 -124 -27 -112 Z" fill="#5a3a1c"/>
+              <circle cx="-10" cy="-108" r="4.5" fill="#17130f"/>
+              <circle cx="10" cy="-108" r="4.5" fill="#17130f"/>
+              <path d="M-13 -95 Q 0 -82 13 -95" stroke="#e0457b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- kid waving -->
+        <g filter="url(#waxLite)">
+          <g transform="translate(906, 622)">
+            <path d="M-17 -8 L-17 34" stroke="#ff8b1f" stroke-width="22" stroke-linecap="round"/>
+            <path d="M17 -8 L17 34" stroke="#ff8b1f" stroke-width="22" stroke-linecap="round"/>
+            <ellipse cx="-20" cy="40" rx="19" ry="10" fill="#7a4a24"/>
+            <ellipse cx="20" cy="40" rx="19" ry="10" fill="#7a4a24"/>
+            <path d="M-34 -70 Q -34 -84 -19 -84 L19 -84 Q 34 -84 34 -70 L34 -16 Q 34 -4 19 -4 L-19 -4 Q -34 -4 -34 -16 Z" fill="#2fb03a"/>
+            <path d="M-30 -64 L-58 -26" stroke="#2fb03a" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="-61" cy="-22" r="10" fill="#f5cba0"/>
+            <g class="hand">
+              <path d="M30 -64 L58 -102" stroke="#2fb03a" stroke-width="18" stroke-linecap="round"/>
+              <circle cx="61" cy="-106" r="10" fill="#f5cba0"/>
+            </g>
+            <!-- shoulder caps, drawn over the arm roots: they keep the joint
+                 solid whatever angle the waving arm is at -->
+            <circle cx="-30" cy="-64" r="10" fill="#2fb03a"/>
+            <circle cx="30" cy="-64" r="10" fill="#2fb03a"/>
+            <circle cx="0" cy="-116" r="30" fill="#f5cba0"/>
+            <path d="M-30 -124 Q -28 -152 0 -152 Q 28 -152 30 -124 Q 17 -137 0 -135 Q -17 -137 -30 -124 Z" fill="#2b2118"/>
+            <circle cx="-11" cy="-120" r="5" fill="#17130f"/>
+            <circle cx="11" cy="-120" r="5" fill="#17130f"/>
+            <path d="M-13 -105 Q 0 -93 13 -105" stroke="#e0457b" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- kid jumping for the ball -->
+        <g class="jumper" filter="url(#waxLite)">
+          <g transform="translate(506, 626)">
+            <path d="M-15 -8 L-15 30" stroke="#7b4fd8" stroke-width="20" stroke-linecap="round"/>
+            <path d="M15 -8 L15 30" stroke="#7b4fd8" stroke-width="20" stroke-linecap="round"/>
+            <ellipse cx="-17" cy="36" rx="17" ry="9" fill="#7a4a24"/>
+            <ellipse cx="17" cy="36" rx="17" ry="9" fill="#7a4a24"/>
+            <path d="M-30 -64 Q -30 -76 -17 -76 L17 -76 Q 30 -76 30 -64 L30 -14 Q 30 -4 17 -4 L-17 -4 Q -30 -4 -30 -14 Z" fill="#ffd93b"/>
+            <path d="M-26 -58 L-48 -96" stroke="#ffd93b" stroke-width="16" stroke-linecap="round"/>
+            <path d="M26 -58 L48 -96" stroke="#ffd93b" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="-26" cy="-58" r="9" fill="#ffd93b"/>
+            <circle cx="26" cy="-58" r="9" fill="#ffd93b"/>
+            <circle cx="-51" cy="-100" r="9" fill="#f5cba0"/>
+            <circle cx="51" cy="-100" r="9" fill="#f5cba0"/>
+            <circle cx="0" cy="-104" r="27" fill="#f5cba0"/>
+            <path d="M-27 -112 Q -25 -137 0 -137 Q 25 -137 27 -112 Q 15 -124 0 -122 Q -15 -124 -27 -112 Z" fill="#8a5a2b"/>
+            <circle cx="-10" cy="-108" r="4.5" fill="#17130f"/>
+            <circle cx="10" cy="-108" r="4.5" fill="#17130f"/>
+            <path d="M-13 -94 Q 0 -81 13 -94" stroke="#e0457b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- the ball: a crayon ball with wedges, bouncing on the grass in front
+             of the child jumping for it -->
+        <g class="bouncer" filter="url(#waxLite)">
+          <g>
+            <circle cx="596" cy="606" r="24" fill="#e0457b"/>
+            <path d="M596 582 Q 616 606 596 630" fill="#ffd93b"/>
+            <path d="M596 582 Q 576 606 596 630" fill="#fffdf5" opacity="0.85"/>
+          </g>
+        </g>
+      </g>
+
+      <g filter="url(#waxLite)">
+        <rect x="56" y="134" width="1168" height="568" fill="none" stroke="#17130f" stroke-width="14"/>
+        <rect x="42" y="694" width="1196" height="26" fill="#ff6b2c" stroke="#17130f" stroke-width="5"/>
+        <path d="M640 150 L640 686 M72 418 L1208 418" stroke="#17130f" stroke-width="11"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="pop" style="position: absolute; left: 60px; top: 34px; display: flex; flex-direction: column; gap: 2px; animation-delay: 0.05s;">
+    <span style="font-family: Caprasimo, cursive; font-size: 50px; line-height: 0.94; text-shadow: 4px 4px 0 #8fc7f0;">Por la ventana</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 60px; top: 40px; animation-delay: 0.1s;">
+    <span style="display: inline-block; transform: rotate(3deg); background: #8fc7f0; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">clase 06 · el patio</span>
+  </div>
+
+  <div class="pop" style="position: absolute; left: 60px; bottom: 30px; width: 620px; animation-delay: 0.85s;">
+    <span style="display: block; font-family: 'Shantell Sans', cursive; font-size: 18px; font-weight: 500; line-height: 1.5; color: #17130f;">Escribí acá por qué das clases <span style="display: inline-block; width: 120px; border-bottom: 3px dashed #ff3d8b; vertical-align: -3px;"></span> y qué te llevás del recreo.</span>
+  </div>
+
+  <div class="pop" style="position: absolute; right: 60px; bottom: 30px; animation-delay: 0.9s;">
+    <span data-backchip style="--rot: -3deg; display: inline-block; background: #ffcf2d; border: 3px solid #17130f; box-shadow: 5px 5px 0 #17130f; padding: 7px 15px; font-family: 'Shantell Sans', cursive; font-weight: 700; font-size: 18px;">← volver al aula</span>
+  </div>
+
+  <div style="position: absolute; inset: 0; pointer-events: none; background-image: repeating-radial-gradient(circle at 0 0, rgba(23,19,15,0.055) 0 1.1px, transparent 1.1px 4px); mix-blend-mode: multiply;"></div>
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.15; mix-blend-mode: multiply; pointer-events: none;">
+    <filter id="grainW"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainW)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

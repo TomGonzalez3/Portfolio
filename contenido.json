@@ -1,0 +1,901 @@
+{
+  "_leeme": [
+    "TODO el texto visible del portafolio vive acá. Editá este archivo y corré 'python build-prototipo.py'.",
+    "Cada string es un par { en, es }. El inglés es el idioma principal: es lo que se ve al abrir.",
+    "Lo que dice PLACEHOLDER todavía no salió de tu CV — eso lo tenés que escribir vos.",
+    "Las claves (go, aws, p1, h1...) NO se tocan: las usa el HTML para saber qué es cada cosa."
+  ],
+  "perfil": {
+    "nombre": "Tomás Mateo González",
+    "email": "tomas.gonz2903@gmail.com",
+    "ubicacion": {
+      "en": "Buenos Aires, Argentina",
+      "es": "Buenos Aires, Argentina"
+    },
+    "rol": {
+      "en": "Automation Solution Engineer",
+      "es": "Automation Solution Engineer"
+    },
+    "nombre_pared": "Tomás González",
+    "_leeme": "nombre_pared es lo que se escribe grande en la pared del aula. Se dibuja letra por letra, así que conviene que sea corto."
+  },
+  "ui": {
+    "volver": {
+      "en": "← back to the classroom",
+      "es": "← volver al aula"
+    },
+    "hint_aula": {
+      "en": "touch anything in the classroom",
+      "es": "tocá cualquier cosa del aula"
+    },
+    "hint_entrar": {
+      "en": "touch anything in the classroom to come in",
+      "es": "tocá cualquier cosa del aula para entrar"
+    },
+    "hint_salir": {
+      "en": "esc, or the yellow sign, to go back",
+      "es": "esc o el cartel amarillo para volver"
+    },
+    "hint_room": {
+      "en": "the board, the desk, the shelf or the lockers",
+      "es": "tocá el pizarrón, el escritorio, el estante o los casilleros"
+    },
+    "lang_label": {
+      "en": "ES",
+      "es": "EN"
+    }
+  },
+  "aula": {
+    "tagline": {
+      "en": "i automate things and build cloud infrastructure — come in, the door is open",
+      "es": "automatizo cosas y armo infraestructura cloud — pasá, la puerta está abierta"
+    },
+    "sign_pizarron": {
+      "en": "the board · about me",
+      "es": "el pizarrón · sobre mí"
+    },
+    "sign_casilleros": {
+      "en": "lockers · hobbies",
+      "es": "casilleros · hobbies"
+    },
+    "sign_estante": {
+      "en": "the shelf · my stack",
+      "es": "el estante · mi stack"
+    },
+    "sign_escritorio": {
+      "en": "the desk · projects",
+      "es": "el escritorio · proyectos"
+    },
+    "sign_caballete": {
+      "en": "the easel · draw",
+      "es": "el caballete · dibujá"
+    }
+  },
+  "pizarron": {
+    "clase": {
+      "en": "class 01 · the board",
+      "es": "clase 01 · el pizarrón"
+    },
+    "titulo": {
+      "en": "Who I am",
+      "es": "Quién soy"
+    },
+    "lead": {
+      "en": "I automate what nobody wants to do twice.",
+      "es": "Automatizo lo que nadie quiere hacer dos veces."
+    },
+    "parrafo_1": {
+      "en": "Systems Engineering student at UTN, full time as an Automation Solution Engineer at Archytas: custom workflows, scraping at volume, and backend integrations that put daily operations in one place.",
+      "es": "Estudiante de Ingeniería en Sistemas en la UTN, full time como Automation Solution Engineer en Archytas: flujos a medida, scraping en volumen e integraciones de backend que dejan la operación diaria en un solo lugar."
+    },
+    "parrafo_2": {
+      "en": "Before that, cloud and Zero Trust infrastructure at ExxonMobil, and a year at Invisible Technologies training AI models.",
+      "es": "Antes, infraestructura cloud y Zero Trust en ExxonMobil, y un año en Invisible Technologies entrenando modelos de IA."
+    },
+    "stat_1_num": "2",
+    "stat_1_label": {
+      "en": "clouds I automate",
+      "es": "nubes que automatizo"
+    },
+    "stat_2_num": "3",
+    "stat_2_label": {
+      "en": "roles so far",
+      "es": "roles hasta ahora"
+    },
+    "stat_3_num": "14",
+    "stat_3_label": {
+      "en": "technologies on the shelf",
+      "es": "tecnologías en el estante"
+    },
+    "tag_izq": {
+      "en": "student",
+      "es": "estudiante"
+    },
+    "tag_der": {
+      "en": "engineer",
+      "es": "ingeniero"
+    },
+    "nota": {
+      "en": "same me,<br>different room",
+      "es": "lo mismo,<br>distinta aula"
+    }
+  },
+  "escritorio": {
+    "clase": {
+      "en": "class 02 · the desk",
+      "es": "clase 02 · el escritorio"
+    },
+    "sub": {
+      "en": "everything left on the table — click a folder",
+      "es": "todo lo que quedó sobre la mesa — hacé clic en una carpeta"
+    },
+    "abrir": {
+      "en": "open →",
+      "es": "abrir →"
+    },
+    "tech": {
+      "en": "tech",
+      "es": "tech"
+    },
+    "mejor": {
+      "en": "the best one",
+      "es": "el mejor"
+    },
+    "_leeme": "Agregá proyectos acá y el escritorio se rearma solo: entran de a 3 por página y aparecen flechas cuando hay más. 'destacado' pone la cinta de 'el mejor'. 'libros' son claves de estante.libros.",
+    "proyectos": {
+      "p1": {
+        "sigla": "ExxonMobil",
+        "ano": "2025",
+        "color": "#ff3d8b",
+        "nombre": {
+          "en": "AppGate lifecycle automation",
+          "es": "Automatización del ciclo de vida de AppGate"
+        },
+        "gancho": {
+          "en": "provisioning that used to be manual",
+          "es": "aprovisionamiento que antes era a mano"
+        },
+        "libros": [
+          "aws",
+          "azure",
+          "appgate",
+          "vmware",
+          "python"
+        ],
+        "partes": [
+          {
+            "titulo": {
+              "en": "The problem",
+              "es": "El problema"
+            },
+            "texto": {
+              "en": "Standing up and tearing down AppGate security appliances across AWS and Azure was manual work, repeated per environment, and slow enough that it held up everything downstream.",
+              "es": "Levantar y dar de baja appliances de seguridad AppGate en AWS y Azure era trabajo manual, repetido por ambiente, y lo bastante lento como para frenar todo lo que venía después."
+            }
+          },
+          {
+            "titulo": {
+              "en": "What I built",
+              "es": "Qué construí"
+            },
+            "texto": {
+              "en": "Scripts that drive the full CRUD lifecycle of those appliances on both clouds, so provisioning is one command instead of a checklist. I also helped deploy a new AppGate SDP instance in AWS Melbourne and roll the secure client out across enterprise macOS.",
+              "es": "Scripts que manejan el ciclo CRUD completo de esos appliances en las dos nubes, así aprovisionar es un comando y no una checklist. También ayudé a desplegar una instancia nueva de AppGate SDP en AWS Melbourne y a distribuir el cliente seguro en macOS corporativo."
+            }
+          },
+          {
+            "titulo": {
+              "en": "The hard part",
+              "es": "La parte difícil"
+            },
+            "texto": {
+              "en": "Migrating legacy VMware virtual appliances off physical servers into isolated AppGate environments — done in a way that leaves the infrastructure ready for cloud-native containerization in AWS rather than just moved.",
+              "es": "Migrar appliances virtuales VMware legacy de servidores físicos a entornos AppGate aislados — hecho de forma que deje la infraestructura lista para contenerizarse en AWS, no simplemente mudada."
+            }
+          }
+        ],
+        "destacado": false
+      },
+      "p2": {
+        "sigla": "Archytas",
+        "ano": "2025 →",
+        "color": "#0aa85f",
+        "nombre": {
+          "en": "Ops automation platform",
+          "es": "Plataforma de automatización de operaciones"
+        },
+        "gancho": {
+          "en": "the whole back office, on rails",
+          "es": "todo el back office, sobre rieles"
+        },
+        "libros": [
+          "playwright",
+          "python",
+          "n8n",
+          "mysql"
+        ],
+        "partes": [
+          {
+            "titulo": {
+              "en": "The problem",
+              "es": "El problema"
+            },
+            "texto": {
+              "en": "A startup's operational, administrative and logistical work lived in people's heads and in tabs. High-volume third-party records had to be pulled, validated and filed by hand, every day.",
+              "es": "El trabajo operativo, administrativo y logístico de un startup vivía en la cabeza de la gente y en pestañas del navegador. Registros de terceros en gran volumen había que traerlos, validarlos y archivarlos a mano, todos los días."
+            }
+          },
+          {
+            "titulo": {
+              "en": "What I built",
+              "es": "Qué construí"
+            },
+            "texto": {
+              "en": "Custom automated workflows end to end: web scraping and extraction with Playwright to process and validate those records at volume, plus backend integrations that wire communication platforms like Slack straight into Google Sheets so daily operations sit in one place.",
+              "es": "Flujos automatizados a medida de punta a punta: scraping y extracción con Playwright para procesar y validar esos registros en volumen, más integraciones de backend que conectan plataformas de comunicación como Slack directo con Google Sheets, para que la operación diaria quede en un solo lugar."
+            }
+          },
+          {
+            "titulo": {
+              "en": "What I learned the hard way",
+              "es": "Qué aprendí a los golpes"
+            },
+            "texto": {
+              "en": "PLACEHOLDER — what broke, what you changed after, what you'd tell someone starting the same thing.",
+              "es": "PLACEHOLDER — qué se rompió, qué cambiaste después, qué le dirías a alguien que arranca lo mismo."
+            }
+          }
+        ],
+        "destacado": true
+      },
+      "p3": {
+        "sigla": "Invisible",
+        "ano": "2024",
+        "color": "#1b4fd8",
+        "nombre": {
+          "en": "AI dialogue quality",
+          "es": "Calidad de diálogos con IA"
+        },
+        "gancho": {
+          "en": "teaching a model to answer better",
+          "es": "enseñarle a un modelo a responder mejor"
+        },
+        "libros": [
+          "python",
+          "java"
+        ],
+        "partes": [
+          {
+            "titulo": {
+              "en": "The problem",
+              "es": "El problema"
+            },
+            "texto": {
+              "en": "User–AI dialogues drift: they lose fluency, they answer confidently around a logic error, and the formatting gets in the way of the content.",
+              "es": "Los diálogos usuario–IA se desvían: pierden fluidez, responden con seguridad alrededor de un error de lógica, y el formato se interpone al contenido."
+            }
+          },
+          {
+            "titulo": {
+              "en": "What I did",
+              "es": "Qué hice"
+            },
+            "texto": {
+              "en": "A year of continuous improvement on those dialogues — reviewing and correcting logic and programming errors, evaluating prompts, and adjusting markdown so an answer is actually usable, not just correct.",
+              "es": "Un año de mejora continua sobre esos diálogos — revisando y corrigiendo errores de lógica y de programación, evaluando prompts, y ajustando markdown para que una respuesta sea usable de verdad, no sólo correcta."
+            }
+          },
+          {
+            "titulo": {
+              "en": "What it taught me",
+              "es": "Qué me dejó"
+            },
+            "texto": {
+              "en": "Working in a team to find and fix behavioural issues in a model is debugging without a stack trace. You learn to describe a failure precisely enough that someone else can reproduce it — which turns out to be most of engineering.",
+              "es": "Trabajar en equipo para encontrar y arreglar problemas de comportamiento en un modelo es debuggear sin stack trace. Aprendés a describir una falla con la precisión suficiente para que otro la reproduzca — que resulta ser la mayor parte de la ingeniería."
+            }
+          }
+        ],
+        "destacado": false
+      }
+    },
+    "titulo": {
+      "en": "My<br>projects",
+      "es": "Mis<br>proyectos"
+    }
+  },
+  "estante": {
+    "clase": {
+      "en": "class 03 · the shelf",
+      "es": "clase 03 · el estante"
+    },
+    "sub": {
+      "en": "Every book is a technology. Spine thickness is years. Hover to peek, click to open it.",
+      "es": "Cada libro es una tecnología. El grosor del lomo son los años. Pasá el mouse para espiarlo, hacé clic para abrirlo."
+    },
+    "balde_1": {
+      "en": "languages",
+      "es": "lenguajes"
+    },
+    "balde_2": {
+      "en": "cloud & infra",
+      "es": "cloud & infra"
+    },
+    "balde_3": {
+      "en": "data & tools",
+      "es": "datos y herramientas"
+    },
+    "nivel": {
+      "en": "real level",
+      "es": "nivel real"
+    },
+    "clic": {
+      "en": "click the spine to open it →",
+      "es": "clic en el lomo para abrirlo →"
+    },
+    "saca": {
+      "en": "pull a book out and it talks",
+      "es": "sacá un libro y te cuenta"
+    },
+    "_leeme": "Un libro por tecnología del CV. 'proyectos' son claves de escritorio.proyectos. 'nivel' 1-5.",
+    "libros": {
+      "go": {
+        "nombre": "Go",
+        "color": "#0aa85f",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [],
+        "anos": {
+          "en": "learning",
+          "es": "aprendiendo"
+        },
+        "linea": {
+          "en": "PLACEHOLDER — what you actually reach for it for",
+          "es": "PLACEHOLDER — para qué lo agarrás de verdad"
+        }
+      },
+      "python": {
+        "nombre": "Python",
+        "color": "#ffcf2d",
+        "texto": "#17130f",
+        "nivel": 5,
+        "proyectos": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "anos": {
+          "en": "daily driver",
+          "es": "el de todos los días"
+        },
+        "linea": {
+          "en": "automation scripts, scraping, everything glue-shaped",
+          "es": "scripts de automatización, scraping, todo lo que hace de pegamento"
+        }
+      },
+      "java": {
+        "nombre": "Java",
+        "color": "#1b4fd8",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [
+          "p3"
+        ],
+        "anos": {
+          "en": "from UTN",
+          "es": "de la UTN"
+        },
+        "linea": {
+          "en": "where I learned to think in objects and patterns",
+          "es": "donde aprendí a pensar en objetos y patrones"
+        }
+      },
+      "cpp": {
+        "nombre": "C / C++",
+        "color": "#c8873f",
+        "texto": "#17130f",
+        "nivel": 3,
+        "proyectos": [],
+        "anos": {
+          "en": "from UTN",
+          "es": "de la UTN"
+        },
+        "linea": {
+          "en": "the one that made memory stop being abstract",
+          "es": "el que hizo que la memoria dejara de ser abstracta"
+        }
+      },
+      "web": {
+        "nombre": "HTML / CSS",
+        "color": "#ff6b2c",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [],
+        "anos": {
+          "en": "as needed",
+          "es": "cuando hace falta"
+        },
+        "linea": {
+          "en": "enough to build things like the room you're standing in",
+          "es": "lo suficiente para armar cosas como el aula donde estás parado"
+        }
+      },
+      "azure": {
+        "nombre": "Azure",
+        "color": "#8fc7f0",
+        "texto": "#17130f",
+        "nivel": 3,
+        "proyectos": [
+          "p1"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "the other half of the appliance lifecycle scripts",
+          "es": "la otra mitad de los scripts de ciclo de vida de appliances"
+        }
+      },
+      "aws": {
+        "nombre": "AWS",
+        "color": "#ff3d8b",
+        "texto": "#f7f1df",
+        "nivel": 4,
+        "proyectos": [
+          "p1"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "where the appliances live, Melbourne region included",
+          "es": "donde viven los appliances, región Melbourne incluida"
+        }
+      },
+      "appgate": {
+        "nombre": "AppGate SDP",
+        "color": "#ffcf2d",
+        "texto": "#17130f",
+        "nivel": 4,
+        "proyectos": [
+          "p1"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "zero trust access — deployed it, migrated into it, scripted it",
+          "es": "acceso zero trust — lo desplegué, migré hacia él, lo scripteé"
+        }
+      },
+      "vmware": {
+        "nombre": "VMware",
+        "color": "#17130f",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [
+          "p1"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "the legacy side of the migration, on physical servers",
+          "es": "el lado legacy de la migración, en servidores físicos"
+        }
+      },
+      "zerotrust": {
+        "nombre": "Zero Trust",
+        "color": "#0aa85f",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "the architecture, not just the product: identity and access",
+          "es": "la arquitectura, no sólo el producto: identidad y accesos"
+        }
+      },
+      "mysql": {
+        "nombre": "MySQL",
+        "color": "#ff6b2c",
+        "texto": "#f7f1df",
+        "nivel": 3,
+        "proyectos": [
+          "p2"
+        ],
+        "anos": {
+          "en": "from UTN",
+          "es": "de la UTN"
+        },
+        "linea": {
+          "en": "PLACEHOLDER — the schema you're proudest of",
+          "es": "PLACEHOLDER — el esquema del que estás más orgulloso"
+        }
+      },
+      "sqlserver": {
+        "nombre": "SQL Server",
+        "color": "#c8873f",
+        "texto": "#17130f",
+        "nivel": 3,
+        "proyectos": [],
+        "anos": {
+          "en": "from UTN",
+          "es": "de la UTN"
+        },
+        "linea": {
+          "en": "PLACEHOLDER — where you used it and what for",
+          "es": "PLACEHOLDER — dónde lo usaste y para qué"
+        }
+      },
+      "playwright": {
+        "nombre": "Playwright",
+        "color": "#1b4fd8",
+        "texto": "#f7f1df",
+        "nivel": 4,
+        "proyectos": [
+          "p2"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "high-volume scraping and extraction that has to be right",
+          "es": "scraping y extracción en volumen que tiene que salir bien"
+        }
+      },
+      "n8n": {
+        "nombre": "n8n",
+        "color": "#ffcf2d",
+        "texto": "#17130f",
+        "nivel": 4,
+        "proyectos": [
+          "p2"
+        ],
+        "anos": {
+          "en": "at work",
+          "es": "en el trabajo"
+        },
+        "linea": {
+          "en": "workflow automation without rebuilding the plumbing each time",
+          "es": "automatización de flujos sin rehacer la plomería cada vez"
+        }
+      }
+    },
+    "paginas_libro": [
+      {
+        "titulo": {
+          "en": "How I got here",
+          "es": "Cómo llegué acá"
+        },
+        "texto": {
+          "en": "PLACEHOLDER — when you first touched it and why. A job, a subject at UTN, or curiosity on a Sunday. Two or three lines.",
+          "es": "PLACEHOLDER — cuándo lo tocaste por primera vez y por qué. Un trabajo, una materia de la UTN, o curiosidad un domingo. Dos o tres renglones."
+        }
+      },
+      {
+        "titulo": {
+          "en": "What I do with it",
+          "es": "Qué hago con esto"
+        },
+        "texto": {
+          "en": "PLACEHOLDER — the concrete part: what you built, what slice of the stack it covers, what it solves that another tool doesn't. Examples before adjectives.",
+          "es": "PLACEHOLDER — lo concreto: qué construiste, qué parte del stack te cubre, qué te resuelve que otra herramienta no. Ejemplos antes que adjetivos."
+        }
+      },
+      {
+        "titulo": {
+          "en": "What I still don't know",
+          "es": "Lo que todavía no sé"
+        },
+        "texto": {
+          "en": "PLACEHOLDER — an honest portfolio also says where it stopped. What's missing, what you fight with, what you want to learn next year.",
+          "es": "PLACEHOLDER — un portafolio honesto también dice hasta dónde llegó. Qué te falta, con qué te peleás, qué querés aprender el año que viene."
+        }
+      }
+    ],
+    "titulo": {
+      "en": "My<br>shelf",
+      "es": "Mi<br>estante"
+    }
+  },
+  "casilleros": {
+    "clase": {
+      "en": "class 04 · the lockers",
+      "es": "clase 04 · los casilleros"
+    },
+    "titulo": {
+      "en": "My lockers",
+      "es": "Mis casilleros"
+    },
+    "sub": {
+      "en": "five doors, one hobby behind each — open them",
+      "es": "cinco puertas, un hobby atrás de cada una — abrilas"
+    },
+    "foto": {
+      "en": "photo / drawing",
+      "es": "foto / dibujo"
+    },
+    "pie": {
+      "en": "caption",
+      "es": "pie de foto"
+    },
+    "tape": {
+      "en": "hobby",
+      "es": "hobby"
+    },
+    "_leeme": "Tu CV no dice nada de hobbies, así que esto lo escribís vos. Orden h1..h5.",
+    "hobbies": [
+      {
+        "nombre": {
+          "en": "Hobby 01",
+          "es": "Hobby 01"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why it hooks you",
+          "es": "PLACEHOLDER — una línea de por qué te engancha"
+        },
+        "desde": {
+          "en": "since 0000",
+          "es": "desde 0000"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Hobby 02",
+          "es": "Hobby 02"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why it hooks you",
+          "es": "PLACEHOLDER — una línea de por qué te engancha"
+        },
+        "desde": {
+          "en": "since 0000",
+          "es": "desde 0000"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Hobby 03",
+          "es": "Hobby 03"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why it hooks you",
+          "es": "PLACEHOLDER — una línea de por qué te engancha"
+        },
+        "desde": {
+          "en": "since 0000",
+          "es": "desde 0000"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Hobby 04",
+          "es": "Hobby 04"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why it hooks you",
+          "es": "PLACEHOLDER — una línea de por qué te engancha"
+        },
+        "desde": {
+          "en": "since 0000",
+          "es": "desde 0000"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Hobby 05",
+          "es": "Hobby 05"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why it hooks you",
+          "es": "PLACEHOLDER — una línea de por qué te engancha"
+        },
+        "desde": {
+          "en": "since 0000",
+          "es": "desde 0000"
+        }
+      }
+    ]
+  },
+  "caballete": {
+    "clase": {
+      "en": "class 05",
+      "es": "clase 05"
+    },
+    "titulo": {
+      "en": "Right, today we draw.",
+      "es": "Bueno, hoy dibujamos."
+    },
+    "crayones": {
+      "en": "crayons",
+      "es": "crayones"
+    },
+    "mano": {
+      "en": "in hand:",
+      "es": "en la mano:"
+    },
+    "grosor": {
+      "en": "thickness",
+      "es": "grosor"
+    },
+    "goma": {
+      "en": "eraser",
+      "es": "goma de borrar"
+    },
+    "borrar": {
+      "en": "clear all",
+      "es": "borrar todo"
+    },
+    "sub": {
+      "en": "Pick a crayon, pick a thickness, go. If you make a mess there is the eraser. Heads up: <strong>none of this is saved anywhere</strong> — reload and the sheet comes back blank.",
+      "es": "Elegí un crayón, elegí el grosor y arrancá. Si te mandás un moco está la goma. Ojo: <strong>esto no se guarda en ningún lado</strong> — al recargar, la hoja vuelve en blanco."
+    }
+  },
+  "patio": {
+    "clase": {
+      "en": "class 06 · the playground",
+      "es": "clase 06 · el patio"
+    },
+    "titulo": {
+      "en": "Out the window",
+      "es": "Por la ventana"
+    },
+    "nota": {
+      "en": "PLACEHOLDER — write why you do this, and what you take from the break.",
+      "es": "PLACEHOLDER — escribí acá por qué hacés esto y qué te llevás del recreo."
+    }
+  },
+  "mochila": {
+    "clase": {
+      "en": "class 07 · the backpack",
+      "es": "clase 07 · la mochila"
+    },
+    "titulo": {
+      "en": "My backpack",
+      "es": "Mi mochila"
+    },
+    "sub": {
+      "en": "what I always carry — and why",
+      "es": "lo que llevo siempre — y por qué"
+    },
+    "tocar": {
+      "en": "Touch the backpack",
+      "es": "Tocá la mochila"
+    },
+    "tocar_sub": {
+      "en": "it opens and I show you what's inside",
+      "es": "se abre y te muestro lo que llevo adentro"
+    },
+    "_leeme": "Tu CV no dice nada de esto. Seis cosas tuyas, en orden t1..t6.",
+    "cosas": [
+      {
+        "nombre": {
+          "en": "Thing one",
+          "es": "Cosa uno"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Thing two",
+          "es": "Cosa dos"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Thing three",
+          "es": "Cosa tres"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Thing four",
+          "es": "Cosa cuatro"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Thing five",
+          "es": "Cosa cinco"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      },
+      {
+        "nombre": {
+          "en": "Thing six",
+          "es": "Cosa seis"
+        },
+        "por_que": {
+          "en": "PLACEHOLDER — one line on why you carry it",
+          "es": "PLACEHOLDER — una línea de por qué la llevás"
+        }
+      }
+    ],
+    "pie": {
+      "en": "Swap these six for what you actually carry — right down to the stuff that has nothing to do with code.",
+      "es": "Cambiá estas seis por lo que llevás de verdad — hasta lo que no tiene nada que ver con programar."
+    }
+  },
+  "sheet": {
+    "_leeme": "Texto de la interfaz de las fichas que se abren sobre una escena.",
+    "kind": {
+      "en": "technology",
+      "es": "tecnología"
+    },
+    "donde": {
+      "en": "Where I used it",
+      "es": "Dónde lo usé"
+    },
+    "sin_proy": {
+      "en": "No project is tied to {name} yet. When there is one, it shows up here.",
+      "es": "Todavía no hay ningún proyecto atado a {name}. Cuando lo haya, aparece acá."
+    },
+    "con_proy": {
+      "en": "These are the ones that use it. Click and it takes you to the desk, folder already open.",
+      "es": "Estos son los que lo usan. Hacé clic y te lleva al escritorio, con la carpeta abierta."
+    },
+    "pagina": {
+      "en": "page {n} of {m}",
+      "es": "página {n} de {m}"
+    },
+    "prev": {
+      "en": "← previous",
+      "es": "← anterior"
+    },
+    "next": {
+      "en": "next →",
+      "es": "siguiente →"
+    },
+    "nivel": {
+      "en": "real level",
+      "es": "nivel real"
+    },
+    "stack_lbl": {
+      "en": "what it's built with — click and the book tells you",
+      "es": "con qué está hecho — clic y te lo cuenta el libro"
+    },
+    "stack_none": {
+      "en": "no stack loaded yet",
+      "es": "todavía sin stack cargado"
+    },
+    "ver": {
+      "en": "to look at",
+      "es": "para ver"
+    },
+    "repo": {
+      "en": "repo — pending",
+      "es": "repo — pendiente"
+    },
+    "demo": {
+      "en": "demo — pending",
+      "es": "demo — pendiente"
+    }
+  }
+}

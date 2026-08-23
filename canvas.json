@@ -1,0 +1,221 @@
+{
+  "pages": [
+    {
+      "id": "v3",
+      "name": "v3 — el aula de verdad"
+    },
+    {
+      "id": "v2",
+      "name": "v2 — oscuro (descartado)"
+    },
+    {
+      "id": "v1",
+      "name": "v1 — primera pasada"
+    }
+  ],
+  "artboards": [
+    {
+      "file": "AulaV3.dc.html",
+      "title": "v3 · Toma 0 — El aula",
+      "page": "v3",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "PizarronV3.dc.html",
+      "title": "v3 · Toma 1 — Pizarrón",
+      "page": "v3",
+      "x": 0,
+      "y": 960,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "EscritorioV3.dc.html",
+      "title": "v3 · Toma 2 — Escritorio",
+      "page": "v3",
+      "x": 0,
+      "y": 1920,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "EstanteV3.dc.html",
+      "title": "v3 · Toma 3 — Estante",
+      "page": "v3",
+      "x": 0,
+      "y": 2880,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "CasillerosV3.dc.html",
+      "title": "v3 · Toma 4 — Casilleros",
+      "page": "v3",
+      "x": 0,
+      "y": 3840,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "CaballeteV3.dc.html",
+      "title": "v3 · Toma 5 — Caballete",
+      "page": "v3",
+      "x": 0,
+      "y": 4800,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "AulaV2.dc.html",
+      "title": "v2 · Toma 0",
+      "page": "v2",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "EstanteV2.dc.html",
+      "title": "v2 · Toma 3",
+      "page": "v2",
+      "x": 0,
+      "y": 960,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "Main.dc.html",
+      "title": "v1 · Toma 0",
+      "page": "v1",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "Pizarron.dc.html",
+      "title": "v1 · Toma 1",
+      "page": "v1",
+      "x": 0,
+      "y": 960,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "Escritorio.dc.html",
+      "title": "v1 · Toma 2",
+      "page": "v1",
+      "x": 0,
+      "y": 1920,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "Estante.dc.html",
+      "title": "v1 · Toma 3",
+      "page": "v1",
+      "x": 0,
+      "y": 2880,
+      "w": 1280,
+      "h": 800
+    },
+    {
+      "file": "Casilleros.dc.html",
+      "title": "v1 · Toma 4",
+      "page": "v1",
+      "x": 0,
+      "y": 3840,
+      "w": 1280,
+      "h": 800
+    }
+  ],
+  "annotations": [
+    {
+      "id": "v3-brief",
+      "page": "v3",
+      "x": 1400,
+      "y": 0,
+      "w": 840,
+      "text": "EL AULA — v3\n\nPapel crema, cinco tintas riso, todo dibujado a mano. Banderines, ventana con sol, casilleros con stickers, pizarrón con tiza de colores, escritorio con hojas, estante con globo terráqueo y planta, caballete para dibujar, y un avioncito de papel que cruza la pantalla cada 15 segundos.\n\nLA TÉCNICA QUE HACE QUE NO PAREZCA VECTOR DE IA:\nTodo lo dibujado pasa por un filtro feTurbulence + feDisplacementMap. Eso tuerce cada línea unos pocos píxeles de forma irregular — el resultado es que ningún borde es perfectamente recto ni ningún círculo perfectamente redondo, igual que si lo hubieras dibujado vos. Arriba de todo: trama de puntos al 5% en multiply (medio tono de impresión) y grano desaturado al 16%.\n\nPALETA — tintas riso, no gradientes:\n#ff3d8b rosa · #ffcf2d amarillo · #1b4fd8 azul · #0aa85f verde · #ff6b2c naranja · #8fc7f0 celeste · #17130f tinta · #f7f1df papel\n\nTIPOGRAFÍAS: Caprasimo (display gordo), Shantell Sans (manuscrita de verdad, no una fuente \"tipo infantil\"), Familjen Grotesk (texto).\n\nNAVEGACIÓN: carteles pegados con sombra dura apuntando a cada objeto. Nada de puntitos pulsantes."
+    },
+    {
+      "id": "v3-motion",
+      "page": "v3",
+      "x": 1400,
+      "y": 640,
+      "w": 840,
+      "text": "MOTION — lo que saqué de motion.dev/examples\n\n1. SPRING PHYSICS. Todos los cubic-bezier de entrada son ahora una curva de resorte real, escrita como linear() de CSS. Por eso los carteles y las hojas entran pasandose un poco y volviendo.\n\n2. SPLIT TEXT. El nombre entra letra por letra, escalonado desde el centro hacia afuera, cada letra con su rotacion.\n\n3. STAGGER. Nada entra junto: banderines, libros, hojas y stickers salen en cascada de 40-50ms.\n\n4. CURSOR TRAIL. El crayon ES el cursor: sigue el mouse y va rayando el papel, cambiando de tinta cada tantos movimientos. La punta dibujada cae exactamente sobre el punto que se clickea.\n\n5. PATH DRAWING. La tiza del pizarron y los circulos de birome se dibujan solos con stroke-dashoffset.\n\n6. OFFSET-PATH. El avioncito sigue una curva bezier con offset-rotate:auto, asi se orienta solo segun hacia donde va, mas un aleteo aparte encima.\n\nPara el sitio real: Motion One (~18kb) o Motion for React. Estos artboards lo aproximan con CSS puro porque no puedo cargar librerias externas aca.\n\nPENDIENTE: drag para los crayones, reorder para los libros del estante."
+    },
+    {
+      "id": "v3-pizarron",
+      "page": "v3",
+      "x": 1400,
+      "y": 1360,
+      "w": 840,
+      "text": "TOMA 1 · PIZARRÓN\n\nVerde de verdad con marco de madera, tiza blanca, amarilla, rosa y celeste. El diagrama docente ↔ ingeniero se dibuja solo en loop de 12s. Alrededor hay garabatos: un cohete, estrellas que titilan, una onda al pie.\n\nEn la bandeja: tizas de colores y el borrador. El polvo sube.\n\nLos renglones subrayados de colores son los huecos que esperan tu texto."
+    },
+    {
+      "id": "v3-escritorio",
+      "page": "v3",
+      "x": 1400,
+      "y": 1840,
+      "w": 840,
+      "text": "TOMA 2 · ESCRITORIO\n\nVista de arriba sobre madera. Cartuchera verde abierta con cinco crayones desparramados que se mueven solos. Regla amarilla, sacapuntas, tijera, manzana.\n\nCada proyecto es una hoja de cuaderno rayada, pegada con cinta, con su boceto dibujado adentro. Caen desde arriba con resorte, escalonadas. La destacada flota y tiene un círculo de birome rosa dibujándose alrededor en loop.\n\nQué necesito: 3–4 proyectos con nombre, qué resuelven, con qué, y link."
+    },
+    {
+      "id": "v3-estante",
+      "page": "v3",
+      "x": 1400,
+      "y": 2320,
+      "w": 840,
+      "text": "TOMA 3 · ESTANTE\n\nLo que pediste, ahora sí en colores. Cada lomo tiene su tinta, su ancho y su tipografía: los importantes en Caprasimo gordo, los menores en manuscrita. Go y AWS puestos porque los nombraste.\n\nEn la repisa también hay planta, globo terráqueo que gira lento, y un vaso con lápices.\n\nAWS sale del estante con resorte y aparece la ficha pegada con cinta: años, dónde lo usaste, y el nivel real en cinco casillas pintadas a mano. Tres de cinco, no cinco estrellas.\n\nLos lomos los dibujo con nombre y color propio — nunca copio el logo de la marca."
+    },
+    {
+      "id": "v3-casilleros",
+      "page": "v3",
+      "x": 1400,
+      "y": 2800,
+      "w": 840,
+      "text": "TOMA 4 · CASILLEROS\n\nCinco casilleros, cada uno de una tinta distinta, con candado que se hamaca y stickers que se mueven. El del medio se abre en 3D real y adentro hay la mochila dibujada, tres crayones y las fichas de cada hobby, que entran con resorte escalonadas.\n\nEsta sigue siendo la toma más floja y sigue siendo culpa mía: no sé cuáles son tus hobbies. Con tres concretos pasa a ser la sección más personal del sitio."
+    },
+    {
+      "id": "v3-falta",
+      "page": "v3",
+      "x": 1400,
+      "y": 3280,
+      "w": 840,
+      "text": "LO QUE FALTA\n\nContenido tuyo. Es literal: los renglones de colores son huecos esperando.\n\n· nombre y las 2–3 frases del pizarrón\n· 3–4 proyectos: nombre, qué resuelve, con qué, año, link\n· stack por repisa, con años de cada uno\n· 3 hobbies con una línea cada uno\n\nCon eso arranco el código real: Astro o Next + Motion, una URL por toma, y la escena en SVG para que la cámara pueda entrar sin cambiar de página."
+    },
+    {
+      "id": "v2-descartado",
+      "page": "v2",
+      "x": 1400,
+      "y": 0,
+      "w": 840,
+      "text": "V2 — DESCARTADO\n\nEsta fue la corrección de más: para huir del slop me fui a negro, minimal y una sola tinta. Técnicamente correcta y completamente equivocada para vos — un aula no es eso.\n\nLo que SÍ me llevé de acá a la v3: el grano, la escala tipográfica grande de verdad, el tracking negativo en el display, y no poner una etiqueta en mayúscula arriba de cada elemento."
+    },
+    {
+      "id": "v1-primera",
+      "page": "v1",
+      "x": 1400,
+      "y": 0,
+      "w": 840,
+      "text": "V1 — PRIMERA PASADA\n\nLa dejo para comparar. Cinco tomas completas, pero con cara de plantilla: colores apagados, todo simétrico, etiquetas mono en mayúscula por todos lados.\n\nLas animaciones de acá sobrevivieron todas a la v3 — la tiza que se escribe sola, los papeles cayendo, la puerta del casillero girando. El problema nunca fue el movimiento."
+    },
+    {
+      "id": "v3-caballete",
+      "page": "v3",
+      "x": 1400,
+      "y": 4800,
+      "w": 840,
+      "text": "TOMA 5 · CABALLETE — dibujá vos\n\nUna hoja en blanco con el mismo crayón que ya sigue el mouse. Seis tintas riso, tres grosores, goma y borrar todo.\n\nEl trazo NO es una línea vectorial: son varias manchitas superpuestas con jitter y alpha baja en cada paso, así el borde queda ceroso y desparejo como un crayón de verdad.\n\nSIN PERSISTENCIA, a propósito. Nada se guarda: ni servidor, ni localStorage, ni sessionStorage. El dibujo sobrevive si navegás a otra toma y volvés, pero al recargar la página la hoja vuelve en blanco.\n\nEsa decisión evita de una todo el problema de moderación: no hay galería pública que alguien pueda ensuciar."
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "v3"
+  }
+}

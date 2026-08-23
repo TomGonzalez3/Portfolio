@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Mono:wght@400&display=swap">
+  <style>
+    body { margin: 0; }
+    a { color: #ff4d1f; } a:hover { color: #ffffff; }
+
+    @keyframes riseIn   { from { opacity: 0; transform: translateY(34px); }
+                          to   { opacity: 1; transform: translateY(0); } }
+    @keyframes ruleGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes shaftSlow{ 0%, 100% { opacity: 0.5; } 50% { opacity: 0.92; } }
+    @keyframes emberGlow{ 0%, 100% { opacity: 0.25; } 50% { opacity: 0.8; } }
+    @keyframes driftUp  { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: 0.5; }
+                          100% { transform: translate(38px,-190px); opacity: 0; } }
+
+    .rise  { opacity: 0; animation: riseIn 0.95s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+    .rule  { transform-origin: left center; animation: ruleGrow 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; }
+    .shaft { animation: shaftSlow 14s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .ember { animation: emberGlow 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .mote  { animation: driftUp 16s linear infinite; }
+
+    .blank { border-bottom: 2px solid #ff4d1f; padding-bottom: 2px; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; position: relative; background: #090a0a; color: #f2f0eb; font-family: Newsreader, Georgia, serif;">
+
+  <svg viewBox="0 0 1280 800" width="1280" height="800" style="position: absolute; inset: 0; display: block;">
+    <defs>
+      <linearGradient id="beam" x1="0.1" y1="0" x2="0.75" y2="1">
+        <stop offset="0%" stop-color="#ffd9a8" stop-opacity="0.13"/>
+        <stop offset="48%" stop-color="#ffd9a8" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#ffd9a8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f4dcb4" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#c98b52" stop-opacity="0.16"/>
+      </linearGradient>
+    </defs>
+
+    <g stroke="#f2f0eb" stroke-opacity="0.075" stroke-width="1" fill="none">
+      <path d="M640 280 L1080 280 L1080 580 L640 580 Z"/>
+      <path d="M640 280 L0 -127 M1080 280 L1280 153 M640 580 L0 1045 M1080 580 L1280 725"/>
+      <path d="M360 800 L650 580 M520 800 L717 580 M680 800 L784 580 M840 800 L852 580 M1000 800 L919 580 M1160 800 L986 580"/>
+      <path d="M400 700 L1120 700 M470 640 L1050 640"/>
+      <path d="M680 320 L1040 320 L1040 540 L680 540 Z"/>
+      <path d="M602 404 L461 395 L461 634 L602 559 Z"/>
+      <path d="M494 404 L494 597 M540 402 L540 578"/>
+      <path d="M1265 215 L1092 310 L1092 552 L1265 655 Z"/>
+      <path d="M1092 370 L1265 313 M1092 430 L1265 411 M1092 490 L1265 510"/>
+      <path d="M760 600 L960 600 L986 628 L734 628 Z M734 628 L986 628 L986 676 L734 676 Z"/>
+    </g>
+
+    <polygon points="416,259 243,196 243,566 416,525" fill="url(#pane)"/>
+    <polygon class="shaft" points="243,196 416,259 1080,800 560,800" fill="url(#beam)"/>
+
+    <g stroke="#ff4d1f" stroke-width="1.4" fill="none" class="ember">
+      <path d="M1265 215 L1092 310 L1092 552 L1265 655 Z"/>
+    </g>
+
+    <g fill="#ffe6c4">
+      <circle class="mote" cx="470" cy="700" r="1.5" style="animation-delay: 0s;"/>
+      <circle class="mote" cx="620" cy="760" r="1.1" style="animation-delay: -6.2s;"/>
+      <circle class="mote" cx="540" cy="640" r="1.7" style="animation-delay: -11.4s;"/>
+    </g>
+  </svg>
+
+  <div style="position: absolute; left: 74px; bottom: 92px; width: 640px; display: flex; flex-direction: column; gap: 18px;">
+    <span class="rise" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 118px; line-height: 0.86; letter-spacing: -0.05em; animation-delay: 0.1s;">
+      <span class="blank">Tu nombre</span>
+    </span>
+    <span class="rise" style="font-size: 25px; font-style: italic; font-weight: 300; line-height: 1.4; color: #b9b6ae; max-width: 470px; animation-delay: 0.26s;">Doy clases y escribo código. Las dos cosas son ordenar algo confuso hasta que otro lo entienda.</span>
+  </div>
+
+  <div style="position: absolute; right: 74px; top: 128px; width: 330px; display: flex; flex-direction: column; gap: 0;">
+
+    <div class="rise" style="display: flex; flex-direction: column; animation-delay: 0.42s;">
+      <span class="rule" style="height: 1px; background: #f2f0eb; opacity: 0.16; animation-delay: 0.42s;"></span>
+      <div style="display: flex; align-items: baseline; gap: 14px; padding: 15px 0;">
+        <span style="font-size: 14px; font-style: italic; color: #6f6c66; width: 22px;">01</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em;">Pizarrón</span>
+        <span style="margin-left: auto; font-size: 15px; font-style: italic; color: #6f6c66;">sobre mí</span>
+      </div>
+    </div>
+
+    <div class="rise" style="display: flex; flex-direction: column; animation-delay: 0.52s;">
+      <span class="rule" style="height: 1px; background: #f2f0eb; opacity: 0.16; animation-delay: 0.52s;"></span>
+      <div style="display: flex; align-items: baseline; gap: 14px; padding: 15px 0;">
+        <span style="font-size: 14px; font-style: italic; color: #6f6c66; width: 22px;">02</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em;">Escritorio</span>
+        <span style="margin-left: auto; font-size: 15px; font-style: italic; color: #6f6c66;">proyectos</span>
+      </div>
+    </div>
+
+    <div class="rise" style="display: flex; flex-direction: column; animation-delay: 0.62s;">
+      <span class="rule" style="height: 1px; background: #ff4d1f; opacity: 0.9; animation-delay: 0.62s;"></span>
+      <div style="display: flex; align-items: baseline; gap: 14px; padding: 15px 0;">
+        <span style="font-size: 14px; font-style: italic; color: #ff4d1f; width: 22px;">03</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.025em; color: #ff4d1f;">Estante</span>
+        <span style="margin-left: auto; font-size: 15px; font-style: italic; color: #ff4d1f;">stack</span>
+      </div>
+    </div>
+
+    <div class="rise" style="display: flex; flex-direction: column; animation-delay: 0.72s;">
+      <span class="rule" style="height: 1px; background: #f2f0eb; opacity: 0.16; animation-delay: 0.72s;"></span>
+      <div style="display: flex; align-items: baseline; gap: 14px; padding: 15px 0;">
+        <span style="font-size: 14px; font-style: italic; color: #6f6c66; width: 22px;">04</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em;">Casilleros</span>
+        <span style="margin-left: auto; font-size: 15px; font-style: italic; color: #6f6c66;">hobbies</span>
+      </div>
+      <span class="rule" style="height: 1px; background: #f2f0eb; opacity: 0.16; animation-delay: 0.82s;"></span>
+    </div>
+
+    <span class="rise" style="font-size: 15px; font-style: italic; color: #6f6c66; padding-top: 20px; line-height: 1.45; animation-delay: 0.9s;">Pasás por la lista, se enciende el objeto en el aula. Hacés clic y la cámara entra.</span>
+  </div>
+
+  <span style="position: absolute; left: 74px; top: 62px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.02em; color: #6f6c66;">aula 07 — <span style="border-bottom: 1px solid #ff4d1f;">tudominio.com</span></span>
+
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.05; mix-blend-mode: overlay; pointer-events: none;">
+    <filter id="grainA"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#grainA)"/>
+  </svg>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
